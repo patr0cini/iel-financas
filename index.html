@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Finanças IEL 2026</title>
+<style>
+:root{
+  --color-fg:#1f1e1b;--color-fg-muted:#6b6862;--color-bg:#faf9f6;--color-panel:#ffffff;--color-border-line:#e4e1da;
+  --color-ok:#2f7d4f;--color-bad:#b23b2e;
+  --font-anthropic-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-anthropic-serif:Georgia,"Times New Roman",serif;
+  --cds-font-size-caption:12px;--cds-font-size-body:15px;--cds-font-size-heading:18px;--cds-font-size-title:28px;--cds-font-weight-medium:600;
+  --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:16px;--cds-gap-lg:24px;--cds-gap-xl:32px;
+  --cds-pad-sm:6px;--cds-pad-md:10px;--cds-pad-lg:18px;--cds-radius:10px;
+  --serie-1:#2f6fb0;--serie-2:#d98a2b;--serie-3:#7b5fb3;
+  --cds-chart-muted:#c9c5bd;--cds-chart-reference:#55524c;--cds-chart-grid:#eeebe5;--cds-chart-axis:#cfcbc3;--cds-chart-status-critical:#c8483a;
+  --cds-text-secondary:#6b6862;--cds-surface-popover:#ffffff;--cds-border:#ddd9d1;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12);
+}
+@media (prefers-color-scheme: dark){:root{
+  --color-fg:#ecebe8;--color-fg-muted:#a6a39c;--color-bg:#1c1b19;--color-panel:#262522;--color-border-line:#3a3834;
+  --color-ok:#6cc08b;--color-bad:#f07a6b;--serie-1:#6ea3dd;--serie-2:#e8a454;--serie-3:#a68ae0;
+  --cds-chart-muted:#55524c;--cds-chart-reference:#c9c5bd;--cds-chart-grid:#2f2e2a;--cds-chart-axis:#4a4843;--cds-chart-status-critical:#f07a6b;
+  --cds-text-secondary:#a6a39c;--cds-surface-popover:#2e2d29;--cds-border:#45433e;}}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans)}
+.iel-page{max-width:1100px;margin:0 auto;padding:32px 20px 48px}
+.iel-sw-tick{display:inline-block;width:2px;height:14px;background:var(--color-fg)}
+.iel-sw-dot{border-radius:50%}
+.iel-notes th{text-align:left}
+</style>
+</head>
+<body>
+<div class="iel-page">
+<style>
+.iel-wrap{display:flex;flex-direction:column;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.iel-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.iel-lede{font-size:var(--cds-font-size-body);margin:var(--cds-gap-sm) 0 0;max-width:72ch;line-height:1.5}
+.iel-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-xs) 0 0;max-width:72ch}
+.iel-h{margin:var(--cds-gap-md) 0 0;font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);border-top:1px solid var(--color-border-line);padding-top:var(--cds-pad-lg)}
+.iel-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--cds-gap-md)}
+.iel-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.iel-card h3{margin:0;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted)}
+.iel-card h2{margin:0;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.iel-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0;white-space:nowrap}
+.iel-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-xs) 0 0;line-height:1.45}
+.iel-good{color:var(--color-ok)}.iel-bad{color:var(--color-bad)}
+.iel-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--cds-gap-md)}
+.iel-chart{position:relative;min-height:240px;margin-top:var(--cds-gap-sm)}
+.iel-chart.iel-short{min-height:120px}
+.iel-chart svg{display:block;max-width:100%;overflow:visible}
+.iel-chart .tick text,.iel-chart .lbl{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.iel-chart .lbl-strong{fill:var(--color-fg);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans);font-variant-numeric:tabular-nums}
+.iel-chart .lbl-good{fill:var(--color-ok)}.iel-chart .lbl-bad{fill:var(--color-bad)}
+.iel-chart .domain,.iel-chart .tick line{stroke:var(--cds-chart-axis)}
+.iel-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm) var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-sm)}
+.iel-legend span{display:inline-flex;align-items:center;gap:6px}
+.iel-sw{display:inline-block;width:12px;height:12px;border-radius:2px}
+.iel-sw-line{display:inline-block;width:16px;height:0;border-top:2px dashed var(--cds-chart-reference)}
+.iel-sw-dash{display:inline-block;width:16px;height:0;border-top:2px dashed}
+.iel-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);line-height:1.5;white-space:nowrap;z-index:5;font-variant-numeric:tabular-nums}
+.iel-tip b{font-weight:var(--cds-font-weight-medium)}
+.iel-tip .k{color:var(--cds-text-secondary)}
+.iel-tablewrap{overflow-x:auto;margin-top:var(--cds-gap-sm)}
+.iel-table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.iel-table th,.iel-table td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
+.iel-table th:first-child,.iel-table td:first-child{text-align:left}
+.iel-table th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.iel-notes td{white-space:normal;text-align:left;vertical-align:top}
+.iel-notes td:first-child,.iel-notes td.n{white-space:nowrap}
+.iel-notes td.n{text-align:right}
+.iel-details summary{cursor:pointer;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.iel-details ul{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.5;padding-left:1.2em}
+</style>
+
+<div class="iel-wrap">
+  <header id="topo">
+    <h1 class="iel-title">Finanças IEL 2026</h1>
+    <p class="iel-lede" data-read lang="pt-PT">Até <span data-draw="t-mes" data-source="resumo" data-field="ultimo_mes" data-row="0">—</span> entraram <span data-draw="t-rec" data-source="resumo" data-field="rec_2026" data-row="0">—</span> em folhas e transferências, <span data-draw="t-var" data-source="resumo" data-field="var_pct" data-row="0">—</span> face ao mesmo período de 2025, e a diferença está quase toda nas folhas de coleta. Ao ritmo atual o ano fecha perto de <span data-draw="t-prev" data-source="resumo" data-field="previsao" data-row="0">—</span>, <span data-draw="t-falta" data-source="resumo" data-field="falta_orc" data-row="0">—</span> abaixo do orçamento. Os pagamentos vão em <span data-draw="t-pag" data-source="resumo" data-field="pag_pct" data-row="0">—</span> do orçamento anual de despesas, por isso o património subiu <span data-draw="t-pat" data-source="resumo" data-field="pat_var" data-row="0">—</span> desde dezembro.</p>
+    <p class="iel-sub">Fontes: ficheiros “Recebimentos Selectivos” de Martin Müller (CFP) e Mapas de Tesouraria enviados pelo IEL - Secretariado. As despesas com pessoal aparecem só pelo total.</p>
+  </header>
+
+  <section class="iel-kpis" id="indicadores">
+    <div class="iel-card" id="kpi-recebido" data-embeddable>
+      <h3>Folhas + transferências (jan–<span data-draw="k-mes1" data-source="resumo" data-field="ultimo_mes" data-row="0">—</span>)</h3>
+      <div class="iel-big" data-draw="k-rec" data-source="resumo" data-field="rec_2026" data-row="0">—</div>
+      <p class="iel-note"><span data-draw="k-var" data-source="resumo" data-field="var_pct" data-row="0">—</span> face a 2025 (<span data-draw="k-rec25" data-source="resumo" data-field="rec_2025_periodo" data-row="0">—</span>)</p>
+    </div>
+    <div class="iel-card" id="kpi-previsao" data-embeddable>
+      <h3>Previsão para o ano (média mensal × 12)</h3>
+      <div class="iel-big" data-draw="k-prev" data-source="resumo" data-field="previsao" data-row="0">—</div>
+      <p class="iel-note">Orçamento <span data-draw="k-orc" data-source="resumo" data-field="orc_ano" data-row="0">—</span> · faltariam <span data-draw="k-falta" data-source="resumo" data-field="falta_orc" data-row="0">—</span></p>
+    </div>
+    <div class="iel-card" id="kpi-pagamentos" data-embeddable>
+      <h3>Pagamentos (jan–<span data-draw="k-mes2" data-source="resumo" data-field="ultimo_mes" data-row="0">—</span>)</h3>
+      <div class="iel-big" data-draw="k-pag" data-source="resumo" data-field="pag_2026" data-row="0">—</div>
+      <p class="iel-note"><span data-draw="k-pagpct" data-source="resumo" data-field="pag_pct" data-row="0">—</span> do orçamento anual; ao ritmo do calendário seriam <span data-draw="k-pagesp" data-source="resumo" data-field="pct_esperado" data-row="0">—</span></p>
+    </div>
+    <div class="iel-card" id="kpi-patrimonio" data-embeddable>
+      <h3>Património (fim de <span data-draw="k-mes3" data-source="resumo" data-field="ultimo_mes" data-row="0">—</span>)</h3>
+      <div class="iel-big" data-draw="k-pat" data-source="resumo" data-field="pat_atual" data-row="0">—</div>
+      <p class="iel-note"><span data-draw="k-patvar" data-source="resumo" data-field="pat_var" data-row="0">—</span> desde dezembro de 2025 · <span data-draw="k-disp" data-source="resumo" data-field="disponivel" data-row="0">—</span> acima do fundo de reserva</p>
+    </div>
+  </section>
+
+  <h2 class="iel-h" id="recebimentos">Recebimentos</h2>
+
+  <section class="iel-card" id="card-mensal" data-embeddable data-source="mensal">
+    <h2>Folhas e transferências por mês, face ao orçamento</h2>
+    <div class="iel-legend">
+      <span><i class="iel-sw" data-c="0"></i>Folhas de coleta 2026</span>
+      <span><i class="iel-sw" data-c="1"></i>Transferências 2026</span>
+      <span><i class="iel-sw" data-c="muted"></i>Total do mês em 2025</span>
+      <span><i class="iel-sw-line"></i>Orçamento mensal</span>
+    </div>
+    <p class="iel-note">O número por cima de cada barra é a diferença para o orçamento desse mês.</p>
+    <div class="iel-chart" data-draw="ch-mensal"></div>
+  </section>
+
+  <div class="iel-grid2">
+    <section class="iel-card" id="card-diferenca" data-embeddable data-source="dif2025">
+      <h2>De onde vem a diferença face a 2025 (jan–<span data-draw="d-mes" data-source="resumo" data-field="ultimo_mes" data-row="0">—</span>)</h2>
+      <div class="iel-chart iel-short" data-draw="ch-dif"></div>
+    </section>
+
+    <section class="iel-card" id="card-acumulado" data-embeddable data-source="acumulado">
+      <h2>Acumulado do ano e previsão para dezembro</h2>
+      <div class="iel-legend">
+        <span><i class="iel-sw" data-c="0"></i>2026</span>
+        <span><i class="iel-sw-dash" data-cb="0"></i>Previsão</span>
+        <span><i class="iel-sw" data-c="1"></i>2025</span>
+        <span><i class="iel-sw" data-c="muted"></i>2024</span>
+        <span><i class="iel-sw-line"></i>Orçamento</span>
+      </div>
+      <p class="iel-note">Ao ritmo médio o ano fecha em <span data-draw="a-prev" data-source="resumo" data-field="previsao" data-row="0">—</span>. Com um dezembro como o de 2025 chegaria a <span data-draw="a-dez" data-source="resumo" data-field="prev_dez25" data-row="0">—</span>, ainda <span data-draw="a-faltadez" data-source="resumo" data-field="falta_dez25" data-row="0">—</span> abaixo do orçamento.</p>
+      <div class="iel-chart" data-draw="ch-acum"></div>
+    </section>
+  </div>
+
+  <section class="iel-card" id="card-componentes" data-embeddable data-source="componentes">
+    <h2>Folhas e transferências mês a mês: 2025 e 2026</h2>
+    <div class="iel-legend">
+      <span><i class="iel-sw" data-c="0"></i>Folhas 2026</span>
+      <span><i class="iel-sw-dash" data-cb="0"></i>Folhas 2025</span>
+      <span><i class="iel-sw" data-c="1"></i>Transferências 2026</span>
+      <span><i class="iel-sw-dash" data-cb="1"></i>Transferências 2025</span>
+    </div>
+    <div class="iel-chart" data-draw="ch-comp"></div>
+  </section>
+
+  <h2 class="iel-h" id="despesas">Despesas e saldo</h2>
+
+  <section class="iel-card" id="card-recpag" data-embeddable data-source="mesTes">
+    <h2>Recebimentos e pagamentos por mês</h2>
+    <div class="iel-legend">
+      <span><i class="iel-sw" data-c="0"></i>Recebimentos totais</span>
+      <span><i class="iel-sw" data-c="2"></i>Pagamentos</span>
+    </div>
+    <p class="iel-note">Recebimentos totais incluem outras entradas, como o reembolso de IVA de janeiro e o apoio da Câmara de Mafra em novembro. Os movimentos neutros (retiros, livraria da Sociedade Bíblica) ficam de fora.</p>
+    <div class="iel-chart" data-draw="ch-recpag"></div>
+  </section>
+
+  <section class="iel-card" id="card-rubricas" data-embeddable data-source="rubricas">
+    <h2>Quanto de cada orçamento já foi gasto</h2>
+    <div class="iel-legend">
+      <span><i class="iel-sw" data-c="0"></i>Dentro do orçamento</span>
+      <span><i class="iel-sw" data-c="bad"></i>Acima do orçamento anual</span>
+      <span><i class="iel-sw-line"></i>Ritmo do calendário (<span data-draw="r-esp" data-source="resumo" data-field="pct_esperado" data-row="0">—</span>)</span>
+    </div>
+    <div class="iel-chart" data-draw="ch-rub"></div>
+  </section>
+
+  <section class="iel-card" id="card-extras">
+    <h2>Verbas extra aprovadas pela CFP e pelo Presbitério</h2>
+    <div class="iel-tablewrap">
+      <table class="iel-table iel-notes" data-source="extras" data-row-key="data,departamento">
+        <thead><tr>
+          <th data-field="data">Data</th>
+          <th data-field="departamento">Departamento</th>
+          <th data-field="valor">Valor</th>
+          <th data-field="nota">Nota</th>
+        </tr></thead>
+        <tbody data-draw="tb-extras"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <h2 class="iel-h" id="patrimonio">Património</h2>
+
+  <section class="iel-card" id="card-patrimonio" data-embeddable data-source="patvar">
+    <h2>Património no fim de cada mês e variação mensal</h2>
+    <div class="iel-legend">
+      <span><i class="iel-sw" data-c="0"></i>Património</span>
+      <span><i class="iel-sw" data-c="good"></i>Mês em que subiu</span>
+      <span><i class="iel-sw" data-c="bad"></i>Mês em que desceu</span>
+      <span><i class="iel-sw-line"></i>Fundo de reserva (32 000 €)</span>
+    </div>
+    <div class="iel-chart" data-draw="ch-pat"></div>
+  </section>
+
+  <h2 class="iel-h" id="orcamento2027">Orçamento 2027</h2>
+
+  <p class="iel-lede" data-read lang="pt-PT">A proposta prevê <span data-draw="o-total" data-source="resumo2027" data-field="orc_2027" data-row="0">—</span> de despesas, <span data-draw="o-dif" data-source="resumo2027" data-field="dif" data-row="0">—</span> face a 2026. Se as receitas de 2027 forem como as de 2026 (<span data-draw="o-rec" data-source="resumo2027" data-field="rec_ritmo" data-row="0">—</span> em folhas e transferências), o orçamento fica com <span data-draw="o-saldo" data-source="resumo2027" data-field="saldo_orc" data-row="0">—</span>. Se as despesas também seguirem o ritmo de 2026 (<span data-draw="o-desp" data-source="resumo2027" data-field="desp_ritmo" data-row="0">—</span>), o ano fecha em <span data-draw="o-saldor" data-source="resumo2027" data-field="saldo_ritmo" data-row="0">—</span>.</p>
+
+  <section class="iel-kpis" id="indicadores-2027">
+    <div class="iel-card" id="kpi-orc2027" data-embeddable>
+      <h3>Despesas previstas para 2027</h3>
+      <div class="iel-big" data-draw="o-total2" data-source="resumo2027" data-field="orc_2027" data-row="0">—</div>
+      <p class="iel-note">Orçamento de 2026: <span data-draw="o-26" data-source="resumo2027" data-field="orc_2026" data-row="0">—</span></p>
+    </div>
+    <div class="iel-card" id="kpi-rec-ritmo" data-embeddable>
+      <h3>Folhas + transferências de 2026, ao ritmo anual</h3>
+      <div class="iel-big" data-draw="o-rec2" data-source="resumo2027" data-field="rec_ritmo" data-row="0">—</div>
+      <p class="iel-note">Face ao orçamento de 2027: <span data-draw="o-saldo2" data-source="resumo2027" data-field="saldo_orc" data-row="0">—</span></p>
+    </div>
+    <div class="iel-card" id="kpi-desp-ritmo" data-embeddable>
+      <h3>Pagamentos de 2026, ao ritmo anual</h3>
+      <div class="iel-big" data-draw="o-desp2" data-source="resumo2027" data-field="desp_ritmo" data-row="0">—</div>
+      <p class="iel-note">Saldo se receitas e despesas seguirem 2026: <span data-draw="o-saldor2" data-source="resumo2027" data-field="saldo_ritmo" data-row="0">—</span></p>
+    </div>
+  </section>
+
+  <section class="iel-card" id="card-orc2027" data-embeddable data-source="comp2027">
+    <h2>Orçamento 2027 por rubrica, face a 2026</h2>
+    <div class="iel-legend">
+      <span><i class="iel-sw" data-c="0"></i>Orçamento 2027</span>
+      <span><i class="iel-sw-tick"></i>Orçamento 2026</span>
+      <span><i class="iel-sw iel-sw-dot" data-c="2"></i>Gasto 2026 ao ritmo anual</span>
+    </div>
+    <p class="iel-note">“Ao ritmo anual” é o gasto de janeiro a novembro de 2026 a dividir por 11 e a multiplicar por 12. Rubricas com pagamentos uma vez por ano, como seguros, ficam pouco rigorosas.</p>
+    <div class="iel-grid2">
+      <div>
+        <h3 class="iel-sub">Administração e pessoal</h3>
+        <div class="iel-chart iel-short" data-draw="ch-o27a"></div>
+      </div>
+      <div>
+        <h3 class="iel-sub">Ministérios, obras e missões</h3>
+        <div class="iel-chart iel-short" data-draw="ch-o27b"></div>
+      </div>
+    </div>
+    <div class="iel-tablewrap">
+      <table class="iel-table" data-source="comp2027" data-row-key="rubrica">
+        <thead><tr>
+          <th data-field="rubrica">Rubrica</th>
+          <th data-field="orcamento_2026">Orçamento 2026</th>
+          <th data-field="gasto_2026">Gasto 2026 (jan–nov)</th>
+          <th data-field="orcamento_2027">Orçamento 2027</th>
+          <th data-field="diferenca">2027 face a 2026</th>
+        </tr></thead>
+        <tbody data-draw="tb-o27"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <h2 class="iel-h" id="detalhe">Detalhe</h2>
+
+  <section class="iel-card" id="card-tabela">
+    <h2>Mês a mês em 2026</h2>
+    <div class="iel-tablewrap">
+      <table class="iel-table" data-source="tabela2026" data-row-key="periodo">
+        <thead><tr>
+          <th data-field="mes_nome">Mês</th>
+          <th data-field="folhas">Folhas</th>
+          <th data-field="transferencias">Transferências</th>
+          <th data-field="desvio">Face ao orçamento</th>
+          <th data-field="recebimentos">Recebimentos totais</th>
+          <th data-field="pagamentos">Pagamentos</th>
+          <th data-field="saldo">Saldo do mês</th>
+          <th data-field="patrimonio">Património</th>
+        </tr></thead>
+        <tbody data-draw="tb-2026"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="iel-card" id="card-notas">
+    <h2>O que o Martin escreveu em cada mês</h2>
+    <div class="iel-tablewrap">
+      <table class="iel-table iel-notes" data-source="notas" data-row-key="mes">
+        <thead><tr>
+          <th data-field="mes">Mês</th>
+          <th data-field="enviado">Enviado</th>
+          <th data-field="nota">Resumo</th>
+        </tr></thead>
+        <tbody data-draw="tb-notas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <h2 class="iel-h" id="comentarios-2027">Comentários ao orçamento de 2027</h2>
+
+  <section class="iel-card" id="card-comentarios">
+    <p class="iel-note">Pontos a rever antes de apresentar a proposta, comparando o ficheiro “Orçamento 2027” com o orçamento e o mapa de tesouraria de 2026.</p>
+    <div class="iel-tablewrap">
+      <table class="iel-table iel-notes" data-source="comentarios" data-row-key="n">
+        <thead><tr>
+          <th data-field="n">#</th>
+          <th data-field="tema">Tema</th>
+          <th data-field="comentario">Comentário</th>
+        </tr></thead>
+        <tbody data-draw="tb-coment"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="iel-details" id="notas-metodo">
+    <summary>Definições e notas sobre os dados</summary>
+    <ul data-read lang="pt-PT">
+      <li>Folhas + transferências: o que o Martin chama “recebimentos seletivos”. Os recebimentos totais do mapa de tesouraria somam ainda outras entradas, livraria e juros.</li>
+      <li>Orçamento: 96 443,02 € para 2026, igual do lado das receitas e das despesas. Nos gráficos de receitas está dividido em partes iguais por 12 meses, como o Martin faz desde junho.</li>
+      <li>Previsão: média mensal até agora × 12, o mesmo cálculo da coluna “calc. ao ano” dos ficheiros do Martin.</li>
+      <li>Ritmo do calendário: a parte do ano que já passou (11 de 12 meses). Uma rubrica abaixo desta linha está a gastar menos do que o orçamento previa até agora.</li>
+      <li>Pagamentos: departamentos e ministérios, sem os movimentos neutros. Despesas bancárias e outras despesas administrativas não têm orçamento próprio.</li>
+      <li>Património: conta a prazo + conta à ordem + caixa no fim do mês. Inclui o fundo de reserva de 32 000 €.</li>
+      <li>Para 2026, folhas e transferências vêm do mapa de tesouraria, que é o registo contabilístico. O Excel do Martin repete em maio as transferências de abril (4 809,90 € em vez de 4 547,00 €) e difere 10,20 € em março. 2024 e 2025 vêm dos ficheiros do Martin.</li>
+      <li>Em janeiro de 2026 o Excel do Martin mostra 79 174,65 € em “Depósitos e caixa”, mas as três contas somam 79 144,65 €; usei a soma, que coincide com o mapa de tesouraria. A folha “Resumo Anual” do mapa de novembro não soma todos os meses nos pagamentos; usei os valores mês a mês.</li>
+    </ul>
+  </details>
+</div>
+
+
+<p class="iel-note">Versão autónoma gerada a 15/12/2026 a partir do dashboard no Claude. Dados em <code>dados/</code>; scripts de extração em <code>scripts/</code>.</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script>window.IEL_DADOS = {"mensal": [{"periodo": "2024-01", "ano": 2024, "mes": 1, "mes_nome": "JAN", "folhas": 3840.9, "transferencias": 3003.9, "total": 6844.8, "orcamento": null, "conta_prazo": null, "conta_ordem": null, "caixa": null, "fundo_reserva": null, "patrimonio": null}, {"periodo": "2024-02", "ano": 2024, "mes": 2, "mes_nome": "FEV", "folhas": 3007.02, "transferencias": 13076.2, "total": 16083.22, "orcamento": null, "conta_prazo": null, "conta_ordem": null, "caixa": null, "fundo_reserva": null, "patrimonio": null}, {"periodo": "2024-03", "ano": 2024, "mes": 3, "mes_nome": "MAR", "folhas": 2842.59, "transferencias": 3419.43, "total": 6262.02, "orcamento": null, "conta_prazo": null, "conta_ordem": null, "caixa": null, "fundo_reserva": null, "patrimonio": null}, {"periodo": "2024-04", "ano": 2024, "mes": 4, "mes_nome": "ABR", "folhas": 2899.91, "transferencias": 2918.3, "total": 5818.21, "orcamento": null, "conta_prazo": null, "conta_ordem": null, "caixa": null, "fundo_reserva": null, "patrimonio": null}, {"periodo": "2024-05", "ano": 2024, "mes": 5, "mes_nome": "MAI", "folhas": 3131.61, "transferencias": 2984.32, "total": 6115.93, "orcamento": null, "conta_prazo": null, "conta_ordem": null, "caixa": null, "fundo_reserva": null, "patrimonio": null}, {"periodo": "2024-06", "ano": 2024, "mes": 6, "mes_nome": "JUN", "folhas": 2449.36, "transferencias": 3425.1, "total": 5874.46, "orcamento": null, "conta_prazo": null, "conta_ordem": null, "caixa": null, "fundo_reserva": null, "patrimonio": null}, {"periodo": "2024-07", "ano": 2024, "mes": 7, "mes_nome": "JUL", "folhas": 2737.18, "transferencias": 3598.15, "total": 6335.33, "orcamento": null, "conta_prazo": null, "conta_ordem": null, "caixa": null, "fundo_reserva": null, "patrimonio": null}, {"periodo": "2024-08", "ano": 2024, "mes": 8, "mes_nome": "AGO", "folhas": 4346, "transferencias": 3296.5, "total": 7642.5, "orcamento": null, "conta_prazo": null, "conta_ordem": null, "caixa": null, "fundo_reserva": null, "patrimonio": null}, {"periodo": "2024-09", "ano": 2024, "mes": 9, "mes_nome": "SET", "folhas": 3166.43, "transferencias": 7238.5, "total": 10404.93, "orcamento": null, "conta_prazo": null, "conta_ordem": null, "caixa": null, "fundo_reserva": null, "patrimonio": null}, {"periodo": "2024-10", "ano": 2024, "mes": 10, "mes_nome": "OUT", "folhas": 4064.18, "transferencias": 3497.55, "total": 7561.73, "orcamento": null, "conta_prazo": null, "conta_ordem": null, "caixa": null, "fundo_reserva": null, "patrimonio": null}, {"periodo": "2024-11", "ano": 2024, "mes": 11, "mes_nome": "NOV", "folhas": 2279.19, "transferencias": 3616.5, "total": 5895.69, "orcamento": null, "conta_prazo": null, "conta_ordem": null, "caixa": null, "fundo_reserva": null, "patrimonio": null}, {"periodo": "2024-12", "ano": 2024, "mes": 12, "mes_nome": "DEZ", "folhas": 4238.79, "transferencias": 4614.2, "total": 8852.99, "orcamento": null, "conta_prazo": null, "conta_ordem": null, "caixa": null, "fundo_reserva": null, "patrimonio": null}, {"periodo": "2025-01", "ano": 2025, "mes": 1, "mes_nome": "JAN", "folhas": 3282.21, "transferencias": 3120, "total": 6402.21, "orcamento": null, "conta_prazo": 60000, "conta_ordem": 13985.71, "caixa": 126.61, "fundo_reserva": 32000, "patrimonio": 74112.32}, {"periodo": "2025-02", "ano": 2025, "mes": 2, "mes_nome": "FEV", "folhas": 2812.4, "transferencias": 3915, "total": 6727.4, "orcamento": null, "conta_prazo": 60000, "conta_ordem": 15394.41, "caixa": 439.61, "fundo_reserva": 32000, "patrimonio": 75834.02}, {"periodo": "2025-03", "ano": 2025, "mes": 3, "mes_nome": "MAR", "folhas": 3510.11, "transferencias": 4576.9, "total": 8087.01, "orcamento": null, "conta_prazo": 60000, "conta_ordem": 17991.67, "caixa": 390.61, "fundo_reserva": 32000, "patrimonio": 78382.28}, {"periodo": "2025-04", "ano": 2025, "mes": 4, "mes_nome": "ABR", "folhas": 3474.75, "transferencias": 4386.2, "total": 7860.95, "orcamento": null, "conta_prazo": 60000, "conta_ordem": 20900.14, "caixa": 224.31, "fundo_reserva": 32000, "patrimonio": 81124.45}, {"periodo": "2025-05", "ano": 2025, "mes": 5, "mes_nome": "MAI", "folhas": 3165.2, "transferencias": 4085, "total": 7250.2, "orcamento": null, "conta_prazo": 60000, "conta_ordem": 16461.78, "caixa": 262.31, "fundo_reserva": 32000, "patrimonio": 76724.09}, {"periodo": "2025-06", "ano": 2025, "mes": 6, "mes_nome": "JUN", "folhas": 3368.1, "transferencias": 5441.79, "total": 8809.89, "orcamento": null, "conta_prazo": 60000, "conta_ordem": 20342.02, "caixa": 184.08, "fundo_reserva": 32000, "patrimonio": 80526.1}, {"periodo": "2025-07", "ano": 2025, "mes": 7, "mes_nome": "JUL", "folhas": 2096.93, "transferencias": 3162.7, "total": 5259.63, "orcamento": null, "conta_prazo": 60000, "conta_ordem": 9733.94, "caixa": 146.08, "fundo_reserva": 32000, "patrimonio": 69880.02}, {"periodo": "2025-08", "ano": 2025, "mes": 8, "mes_nome": "AGO", "folhas": 2653.07, "transferencias": 4481.77, "total": 7134.84, "orcamento": null, "conta_prazo": 40000, "conta_ordem": 28585.62, "caixa": 144.08, "fundo_reserva": 32000, "patrimonio": 68729.7}, {"periodo": "2025-09", "ano": 2025, "mes": 9, "mes_nome": "SET", "folhas": 5723.13, "transferencias": 4000, "total": 9723.13, "orcamento": null, "conta_prazo": 50000, "conta_ordem": 16456.74, "caixa": 144.08, "fundo_reserva": 32000, "patrimonio": 66600.82}, {"periodo": "2025-10", "ano": 2025, "mes": 10, "mes_nome": "OUT", "folhas": 3948.09, "transferencias": 3995.9, "total": 7943.99, "orcamento": null, "conta_prazo": 50000, "conta_ordem": 19945.26, "caixa": 208.72, "fundo_reserva": 32000, "patrimonio": 70153.98}, {"periodo": "2025-11", "ano": 2025, "mes": 11, "mes_nome": "NOV", "folhas": 3246.03, "transferencias": 4440, "total": 7686.03, "orcamento": null, "conta_prazo": 50000, "conta_ordem": 19166.14, "caixa": 208.72, "fundo_reserva": 32000, "patrimonio": 69374.86}, {"periodo": "2025-12", "ano": 2025, "mes": 12, "mes_nome": "DEZ", "folhas": 3731.9, "transferencias": 6318.1, "total": 10050.0, "orcamento": null, "conta_prazo": 50000, "conta_ordem": 22028.27, "caixa": 208.72, "fundo_reserva": 32000, "patrimonio": 72236.99}, {"periodo": "2026-01", "ano": 2026, "mes": 1, "mes_nome": "JAN", "folhas": 3375.57, "transferencias": 3654.5, "total": 7030.07, "orcamento": 8036.92, "conta_prazo": 50000, "conta_ordem": 28963.93, "caixa": 180.72, "fundo_reserva": 32000, "patrimonio": 79144.65}, {"periodo": "2026-02", "ano": 2026, "mes": 2, "mes_nome": "FEV", "folhas": 2603.33, "transferencias": 3368.5, "total": 5971.83, "orcamento": 8036.92, "conta_prazo": 50000, "conta_ordem": 30968.83, "caixa": 130.72, "fundo_reserva": 32000, "patrimonio": 81099.55}, {"periodo": "2026-03", "ano": 2026, "mes": 3, "mes_nome": "MAR", "folhas": 3040.87, "transferencias": 3934.22, "total": 6975.09, "orcamento": 8036.92, "conta_prazo": 70000, "conta_ordem": 12133.84, "caixa": 130.72, "fundo_reserva": 32000, "patrimonio": 82264.56}, {"periodo": "2026-04", "ano": 2026, "mes": 4, "mes_nome": "ABR", "folhas": 2919.86, "transferencias": 4809.9, "total": 7729.76, "orcamento": 8036.92, "conta_prazo": 70000, "conta_ordem": 14582.08, "caixa": 112.27, "fundo_reserva": 32000, "patrimonio": 84694.35}, {"periodo": "2026-05", "ano": 2026, "mes": 5, "mes_nome": "MAI", "folhas": 2897.12, "transferencias": 4547.0, "total": 7444.12, "orcamento": 8036.92, "conta_prazo": 70000, "conta_ordem": 16194.77, "caixa": 112.27, "fundo_reserva": 32000, "patrimonio": 86307.04}, {"periodo": "2026-06", "ano": 2026, "mes": 6, "mes_nome": "JUN", "folhas": 2067.3, "transferencias": 4331.0, "total": 6398.3, "orcamento": 8036.92, "conta_prazo": 70000, "conta_ordem": 17632.83, "caixa": 123.27, "fundo_reserva": 32000, "patrimonio": 87756.1}, {"periodo": "2026-07", "ano": 2026, "mes": 7, "mes_nome": "JUL", "folhas": 2589.97, "transferencias": 5465.0, "total": 8054.97, "orcamento": 8036.92, "conta_prazo": 70000, "conta_ordem": 15708.82, "caixa": 123.27, "fundo_reserva": 32000, "patrimonio": 85832.09}, {"periodo": "2026-08", "ano": 2026, "mes": 8, "mes_nome": "AGO", "folhas": 2967.92, "transferencias": 3660.0, "total": 6627.92, "orcamento": 8036.92, "conta_prazo": 70000, "conta_ordem": 13896.17, "caixa": 123.27, "fundo_reserva": 32000, "patrimonio": 84019.44}, {"periodo": "2026-09", "ano": 2026, "mes": 9, "mes_nome": "SET", "folhas": 2381.6, "transferencias": 3790.0, "total": 6171.6, "orcamento": 8036.92, "conta_prazo": 70000, "conta_ordem": 14366.31, "caixa": 246.47, "fundo_reserva": 32000, "patrimonio": 84612.78}, {"periodo": "2026-10", "ano": 2026, "mes": 10, "mes_nome": "OUT", "folhas": 1626.92, "transferencias": 4235.0, "total": 5861.92, "orcamento": 8036.92, "conta_prazo": 70000, "conta_ordem": 13236.71, "caixa": 329.04, "fundo_reserva": 32000, "patrimonio": 83565.75}, {"periodo": "2026-11", "ano": 2026, "mes": 11, "mes_nome": "NOV", "folhas": 3108.64, "transferencias": 3663.5, "total": 6772.14, "orcamento": 8036.92, "conta_prazo": 70000, "conta_ordem": 10482.31, "caixa": 375.54, "fundo_reserva": 32000, "patrimonio": 80857.85}], "tesouraria": [{"mes": 1, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Folhas de coleta", "valor": 3375.57, "orcamento_anual": null}, {"mes": 2, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Folhas de coleta", "valor": 2603.33, "orcamento_anual": null}, {"mes": 3, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Folhas de coleta", "valor": 3040.87, "orcamento_anual": null}, {"mes": 4, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Folhas de coleta", "valor": 2919.86, "orcamento_anual": null}, {"mes": 5, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Folhas de coleta", "valor": 2897.12, "orcamento_anual": null}, {"mes": 6, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Folhas de coleta", "valor": 2067.3, "orcamento_anual": null}, {"mes": 7, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Folhas de coleta", "valor": 2589.97, "orcamento_anual": null}, {"mes": 8, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Folhas de coleta", "valor": 2967.92, "orcamento_anual": null}, {"mes": 9, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Folhas de coleta", "valor": 2381.6, "orcamento_anual": null}, {"mes": 10, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Folhas de coleta", "valor": 1626.92, "orcamento_anual": null}, {"mes": 11, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Folhas de coleta", "valor": 3108.64, "orcamento_anual": null}, {"mes": 1, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Transferências regulares", "valor": 3654.5, "orcamento_anual": null}, {"mes": 2, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Transferências regulares", "valor": 3368.5, "orcamento_anual": null}, {"mes": 3, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Transferências regulares", "valor": 3934.22, "orcamento_anual": null}, {"mes": 4, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Transferências regulares", "valor": 4809.9, "orcamento_anual": null}, {"mes": 5, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Transferências regulares", "valor": 4547.0, "orcamento_anual": null}, {"mes": 6, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Transferências regulares", "valor": 4331.0, "orcamento_anual": null}, {"mes": 7, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Transferências regulares", "valor": 5465.0, "orcamento_anual": null}, {"mes": 8, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Transferências regulares", "valor": 3660.0, "orcamento_anual": null}, {"mes": 9, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Transferências regulares", "valor": 3790.0, "orcamento_anual": null}, {"mes": 10, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Transferências regulares", "valor": 4235.0, "orcamento_anual": null}, {"mes": 11, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Transferências regulares", "valor": 3663.5, "orcamento_anual": null}, {"mes": 1, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Outras entradas", "valor": 4045.07, "orcamento_anual": null}, {"mes": 2, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Outras entradas", "valor": 962.59, "orcamento_anual": null}, {"mes": 3, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Outras entradas", "valor": 359.03, "orcamento_anual": null}, {"mes": 4, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Outras entradas", "valor": 0.0, "orcamento_anual": null}, {"mes": 5, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Outras entradas", "valor": 37.12, "orcamento_anual": null}, {"mes": 6, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Outras entradas", "valor": 65.0, "orcamento_anual": null}, {"mes": 7, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Outras entradas", "valor": 0.0, "orcamento_anual": null}, {"mes": 8, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Outras entradas", "valor": 213.1, "orcamento_anual": null}, {"mes": 9, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Outras entradas", "valor": 0.0, "orcamento_anual": null}, {"mes": 10, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Outras entradas", "valor": 2.8, "orcamento_anual": null}, {"mes": 11, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Outras entradas", "valor": 1000.0, "orcamento_anual": null}, {"mes": 1, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Livraria", "valor": 0.0, "orcamento_anual": null}, {"mes": 2, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Livraria", "valor": 0.0, "orcamento_anual": null}, {"mes": 3, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Livraria", "valor": 0.0, "orcamento_anual": null}, {"mes": 4, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Livraria", "valor": 25.0, "orcamento_anual": null}, {"mes": 5, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Livraria", "valor": 11.0, "orcamento_anual": null}, {"mes": 6, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Livraria", "valor": 11.0, "orcamento_anual": null}, {"mes": 7, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Livraria", "valor": 0.0, "orcamento_anual": null}, {"mes": 8, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Livraria", "valor": 0.0, "orcamento_anual": null}, {"mes": 9, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Livraria", "valor": 0.0, "orcamento_anual": null}, {"mes": 10, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Livraria", "valor": 0.0, "orcamento_anual": null}, {"mes": 11, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Livraria", "valor": 46.5, "orcamento_anual": null}, {"mes": 1, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Juros do depósito à ordem", "valor": 5.83, "orcamento_anual": null}, {"mes": 2, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Juros do depósito à ordem", "valor": 5.83, "orcamento_anual": null}, {"mes": 3, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Juros do depósito à ordem", "valor": 5.83, "orcamento_anual": null}, {"mes": 4, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Juros do depósito à ordem", "valor": 11.66, "orcamento_anual": null}, {"mes": 5, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Juros do depósito à ordem", "valor": 11.66, "orcamento_anual": null}, {"mes": 6, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Juros do depósito à ordem", "valor": 158.6, "orcamento_anual": null}, {"mes": 7, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Juros do depósito à ordem", "valor": 11.66, "orcamento_anual": null}, {"mes": 8, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Juros do depósito à ordem", "valor": 17.49, "orcamento_anual": null}, {"mes": 9, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Juros do depósito à ordem", "valor": 158.6, "orcamento_anual": null}, {"mes": 10, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Juros do depósito à ordem", "valor": 11.66, "orcamento_anual": null}, {"mes": 11, "tipo": "recebimento", "grupo": "Recebimentos", "rubrica": "Juros do depósito à ordem", "valor": 11.66, "orcamento_anual": null}, {"mes": 1, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Secretariado e limpeza", "valor": 67.53, "orcamento_anual": 1166.36}, {"mes": 2, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Secretariado e limpeza", "valor": 98.99, "orcamento_anual": 1166.36}, {"mes": 3, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Secretariado e limpeza", "valor": 390.3, "orcamento_anual": 1166.36}, {"mes": 4, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Secretariado e limpeza", "valor": 50.94, "orcamento_anual": 1166.36}, {"mes": 5, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Secretariado e limpeza", "valor": 77.09, "orcamento_anual": 1166.36}, {"mes": 6, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Secretariado e limpeza", "valor": 3.41, "orcamento_anual": 1166.36}, {"mes": 7, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Secretariado e limpeza", "valor": 2.48, "orcamento_anual": 1166.36}, {"mes": 8, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Secretariado e limpeza", "valor": 0.0, "orcamento_anual": 1166.36}, {"mes": 9, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Secretariado e limpeza", "valor": 6.93, "orcamento_anual": 1166.36}, {"mes": 10, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Secretariado e limpeza", "valor": 45.87, "orcamento_anual": 1166.36}, {"mes": 11, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Secretariado e limpeza", "valor": 235.42, "orcamento_anual": 1166.36}, {"mes": 1, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Edifício (MEO, EDP, SMAS, seguro)", "valor": 456.11, "orcamento_anual": 5145.0}, {"mes": 2, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Edifício (MEO, EDP, SMAS, seguro)", "valor": 355.16, "orcamento_anual": 5145.0}, {"mes": 3, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Edifício (MEO, EDP, SMAS, seguro)", "valor": 155.39, "orcamento_anual": 5145.0}, {"mes": 4, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Edifício (MEO, EDP, SMAS, seguro)", "valor": 182.67, "orcamento_anual": 5145.0}, {"mes": 5, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Edifício (MEO, EDP, SMAS, seguro)", "valor": 172.18, "orcamento_anual": 5145.0}, {"mes": 6, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Edifício (MEO, EDP, SMAS, seguro)", "valor": 153.22, "orcamento_anual": 5145.0}, {"mes": 7, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Edifício (MEO, EDP, SMAS, seguro)", "valor": 158.18, "orcamento_anual": 5145.0}, {"mes": 8, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Edifício (MEO, EDP, SMAS, seguro)", "valor": 539.59, "orcamento_anual": 5145.0}, {"mes": 9, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Edifício (MEO, EDP, SMAS, seguro)", "valor": 726.54, "orcamento_anual": 5145.0}, {"mes": 10, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Edifício (MEO, EDP, SMAS, seguro)", "valor": 727.8, "orcamento_anual": 5145.0}, {"mes": 11, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Edifício (MEO, EDP, SMAS, seguro)", "valor": 215.44, "orcamento_anual": 5145.0}, {"mes": 1, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Deslocações e transportes", "valor": 1.25, "orcamento_anual": 1000.86}, {"mes": 2, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Deslocações e transportes", "valor": 236.97, "orcamento_anual": 1000.86}, {"mes": 3, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Deslocações e transportes", "valor": 5.0, "orcamento_anual": 1000.86}, {"mes": 4, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Deslocações e transportes", "valor": 1.49, "orcamento_anual": 1000.86}, {"mes": 5, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Deslocações e transportes", "valor": 7.09, "orcamento_anual": 1000.86}, {"mes": 6, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Deslocações e transportes", "valor": 41.49, "orcamento_anual": 1000.86}, {"mes": 7, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Deslocações e transportes", "valor": 244.74, "orcamento_anual": 1000.86}, {"mes": 8, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Deslocações e transportes", "valor": 1.49, "orcamento_anual": 1000.86}, {"mes": 9, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Deslocações e transportes", "valor": 1.49, "orcamento_anual": 1000.86}, {"mes": 10, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Deslocações e transportes", "valor": 3.34, "orcamento_anual": 1000.86}, {"mes": 11, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Deslocações e transportes", "valor": 1.49, "orcamento_anual": 1000.86}, {"mes": 1, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Gastos com pessoal", "valor": 2596.32, "orcamento_anual": 71249.54}, {"mes": 2, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Gastos com pessoal", "valor": 4303.52, "orcamento_anual": 71249.54}, {"mes": 3, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Gastos com pessoal", "valor": 5228.0, "orcamento_anual": 71249.54}, {"mes": 4, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Gastos com pessoal", "valor": 5013.16, "orcamento_anual": 71249.54}, {"mes": 5, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Gastos com pessoal", "valor": 4871.44, "orcamento_anual": 71249.54}, {"mes": 6, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Gastos com pessoal", "valor": 4332.56, "orcamento_anual": 71249.54}, {"mes": 7, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Gastos com pessoal", "valor": 8609.91, "orcamento_anual": 71249.54}, {"mes": 8, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Gastos com pessoal", "valor": 8100.87, "orcamento_anual": 71249.54}, {"mes": 9, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Gastos com pessoal", "valor": 4779.36, "orcamento_anual": 71249.54}, {"mes": 10, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Gastos com pessoal", "valor": 5041.63, "orcamento_anual": 71249.54}, {"mes": 11, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Gastos com pessoal", "valor": 8425.35, "orcamento_anual": 71249.54}, {"mes": 1, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Despesas bancárias", "valor": 1.46, "orcamento_anual": 0.0}, {"mes": 2, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Despesas bancárias", "valor": 1.46, "orcamento_anual": 0.0}, {"mes": 3, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Despesas bancárias", "valor": 1.46, "orcamento_anual": 0.0}, {"mes": 4, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Despesas bancárias", "valor": 2.92, "orcamento_anual": 0.0}, {"mes": 5, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Despesas bancárias", "valor": 8.12, "orcamento_anual": 0.0}, {"mes": 6, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Despesas bancárias", "valor": 39.66, "orcamento_anual": 0.0}, {"mes": 7, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Despesas bancárias", "valor": 3.14, "orcamento_anual": 0.0}, {"mes": 8, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Despesas bancárias", "valor": 4.38, "orcamento_anual": 0.0}, {"mes": 9, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Despesas bancárias", "valor": 39.66, "orcamento_anual": 0.0}, {"mes": 10, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Despesas bancárias", "valor": 2.92, "orcamento_anual": 0.0}, {"mes": 11, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Despesas bancárias", "valor": 2.92, "orcamento_anual": 0.0}, {"mes": 1, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Outras despesas administrativas", "valor": 44.85, "orcamento_anual": 0.0}, {"mes": 2, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Outras despesas administrativas", "valor": 20.53, "orcamento_anual": 0.0}, {"mes": 3, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Outras despesas administrativas", "valor": 0.0, "orcamento_anual": 0.0}, {"mes": 4, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Outras despesas administrativas", "valor": 0.0, "orcamento_anual": 0.0}, {"mes": 5, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Outras despesas administrativas", "valor": 0.0, "orcamento_anual": 0.0}, {"mes": 6, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Outras despesas administrativas", "valor": 0.0, "orcamento_anual": 0.0}, {"mes": 7, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Outras despesas administrativas", "valor": 0.0, "orcamento_anual": 0.0}, {"mes": 8, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Outras despesas administrativas", "valor": 0.0, "orcamento_anual": 0.0}, {"mes": 9, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Outras despesas administrativas", "valor": 0.0, "orcamento_anual": 0.0}, {"mes": 10, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Outras despesas administrativas", "valor": 0.0, "orcamento_anual": 0.0}, {"mes": 11, "tipo": "pagamento", "grupo": "Administração e pessoal", "rubrica": "Outras despesas administrativas", "valor": 0.0, "orcamento_anual": 0.0}, {"mes": 1, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "4doze", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 2, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "4doze", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 3, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "4doze", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 4, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "4doze", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 5, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "4doze", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 6, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "4doze", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 7, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "4doze", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 8, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "4doze", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 9, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "4doze", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 10, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "4doze", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 11, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "4doze", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 1, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Assistentes", "valor": 226.82, "orcamento_anual": 102.0}, {"mes": 2, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Assistentes", "valor": 0.0, "orcamento_anual": 102.0}, {"mes": 3, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Assistentes", "valor": 0.0, "orcamento_anual": 102.0}, {"mes": 4, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Assistentes", "valor": 0.0, "orcamento_anual": 102.0}, {"mes": 5, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Assistentes", "valor": 0.0, "orcamento_anual": 102.0}, {"mes": 6, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Assistentes", "valor": 0.0, "orcamento_anual": 102.0}, {"mes": 7, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Assistentes", "valor": 0.0, "orcamento_anual": 102.0}, {"mes": 8, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Assistentes", "valor": 0.0, "orcamento_anual": 102.0}, {"mes": 9, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Assistentes", "valor": 33.35, "orcamento_anual": 102.0}, {"mes": 10, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Assistentes", "valor": 0.0, "orcamento_anual": 102.0}, {"mes": 11, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Assistentes", "valor": 0.0, "orcamento_anual": 102.0}, {"mes": 1, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Escola Bíblica Dominical", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 2, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Escola Bíblica Dominical", "valor": 1.15, "orcamento_anual": 200.0}, {"mes": 3, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Escola Bíblica Dominical", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 4, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Escola Bíblica Dominical", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 5, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Escola Bíblica Dominical", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 6, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Escola Bíblica Dominical", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 7, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Escola Bíblica Dominical", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 8, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Escola Bíblica Dominical", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 9, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Escola Bíblica Dominical", "valor": 8.97, "orcamento_anual": 200.0}, {"mes": 10, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Escola Bíblica Dominical", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 11, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Escola Bíblica Dominical", "valor": 0.0, "orcamento_anual": 200.0}, {"mes": 1, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Ensino e formação", "valor": 0.0, "orcamento_anual": 2060.0}, {"mes": 2, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Ensino e formação", "valor": 0.0, "orcamento_anual": 2060.0}, {"mes": 3, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Ensino e formação", "valor": 161.78, "orcamento_anual": 2060.0}, {"mes": 4, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Ensino e formação", "valor": 0.0, "orcamento_anual": 2060.0}, {"mes": 5, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Ensino e formação", "valor": 80.0, "orcamento_anual": 2060.0}, {"mes": 6, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Ensino e formação", "valor": 200.0, "orcamento_anual": 2060.0}, {"mes": 7, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Ensino e formação", "valor": 80.0, "orcamento_anual": 2060.0}, {"mes": 8, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Ensino e formação", "valor": 0.0, "orcamento_anual": 2060.0}, {"mes": 9, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Ensino e formação", "valor": 25.0, "orcamento_anual": 2060.0}, {"mes": 10, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Ensino e formação", "valor": 94.19, "orcamento_anual": 2060.0}, {"mes": 11, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Ensino e formação", "valor": 129.0, "orcamento_anual": 2060.0}, {"mes": 1, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Eventos", "valor": 0.0, "orcamento_anual": 3400.0}, {"mes": 2, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Eventos", "valor": 0.0, "orcamento_anual": 3400.0}, {"mes": 3, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Eventos", "valor": 8.01, "orcamento_anual": 3400.0}, {"mes": 4, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Eventos", "valor": 0.0, "orcamento_anual": 3400.0}, {"mes": 5, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Eventos", "valor": 36.93, "orcamento_anual": 3400.0}, {"mes": 6, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Eventos", "valor": 140.61, "orcamento_anual": 3400.0}, {"mes": 7, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Eventos", "valor": 148.8, "orcamento_anual": 3400.0}, {"mes": 8, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Eventos", "valor": 43.75, "orcamento_anual": 3400.0}, {"mes": 9, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Eventos", "valor": 0.0, "orcamento_anual": 3400.0}, {"mes": 10, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Eventos", "valor": 193.16, "orcamento_anual": 3400.0}, {"mes": 11, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Eventos", "valor": 56.0, "orcamento_anual": 3400.0}, {"mes": 1, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Grupo de Louvor", "valor": 223.21, "orcamento_anual": 395.09}, {"mes": 2, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Grupo de Louvor", "valor": 0.0, "orcamento_anual": 395.09}, {"mes": 3, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Grupo de Louvor", "valor": 0.0, "orcamento_anual": 395.09}, {"mes": 4, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Grupo de Louvor", "valor": 612.0, "orcamento_anual": 395.09}, {"mes": 5, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Grupo de Louvor", "valor": 0.0, "orcamento_anual": 395.09}, {"mes": 6, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Grupo de Louvor", "valor": 0.0, "orcamento_anual": 395.09}, {"mes": 7, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Grupo de Louvor", "valor": 216.65, "orcamento_anual": 395.09}, {"mes": 8, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Grupo de Louvor", "valor": 0.0, "orcamento_anual": 395.09}, {"mes": 9, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Grupo de Louvor", "valor": 0.0, "orcamento_anual": 395.09}, {"mes": 10, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Grupo de Louvor", "valor": 0.0, "orcamento_anual": 395.09}, {"mes": 11, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Grupo de Louvor", "valor": 255.7, "orcamento_anual": 395.09}, {"mes": 1, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Manutenção do templo", "valor": 0.0, "orcamento_anual": 2356.7}, {"mes": 2, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Manutenção do templo", "valor": 0.0, "orcamento_anual": 2356.7}, {"mes": 3, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Manutenção do templo", "valor": 0.0, "orcamento_anual": 2356.7}, {"mes": 4, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Manutenção do templo", "valor": 18.45, "orcamento_anual": 2356.7}, {"mes": 5, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Manutenção do templo", "valor": 0.0, "orcamento_anual": 2356.7}, {"mes": 6, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Manutenção do templo", "valor": 97.89, "orcamento_anual": 2356.7}, {"mes": 7, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Manutenção do templo", "valor": 82.7, "orcamento_anual": 2356.7}, {"mes": 8, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Manutenção do templo", "valor": 0.0, "orcamento_anual": 2356.7}, {"mes": 9, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Manutenção do templo", "valor": 243.48, "orcamento_anual": 2356.7}, {"mes": 10, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Manutenção do templo", "valor": 49.27, "orcamento_anual": 2356.7}, {"mes": 11, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Manutenção do templo", "valor": 215.97, "orcamento_anual": 2356.7}, {"mes": 1, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Missões gerais", "valor": 215.0, "orcamento_anual": 3450.0}, {"mes": 2, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Missões gerais", "valor": 25.0, "orcamento_anual": 3450.0}, {"mes": 3, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Missões gerais", "valor": 25.0, "orcamento_anual": 3450.0}, {"mes": 4, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Missões gerais", "valor": 25.0, "orcamento_anual": 3450.0}, {"mes": 5, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Missões gerais", "valor": 25.0, "orcamento_anual": 3450.0}, {"mes": 6, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Missões gerais", "valor": 175.0, "orcamento_anual": 3450.0}, {"mes": 7, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Missões gerais", "valor": 175.0, "orcamento_anual": 3450.0}, {"mes": 8, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Missões gerais", "valor": 25.0, "orcamento_anual": 3450.0}, {"mes": 9, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Missões gerais", "valor": 25.0, "orcamento_anual": 3450.0}, {"mes": 10, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Missões gerais", "valor": 275.0, "orcamento_anual": 3450.0}, {"mes": 11, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Missões gerais", "valor": 25.0, "orcamento_anual": 3450.0}, {"mes": 1, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Obras e melhoramentos", "valor": 200.76, "orcamento_anual": 2635.9}, {"mes": 2, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Obras e melhoramentos", "valor": 142.57, "orcamento_anual": 2635.9}, {"mes": 3, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Obras e melhoramentos", "valor": 0.0, "orcamento_anual": 2635.9}, {"mes": 4, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Obras e melhoramentos", "valor": 203.0, "orcamento_anual": 2635.9}, {"mes": 5, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Obras e melhoramentos", "valor": 0.0, "orcamento_anual": 2635.9}, {"mes": 6, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Obras e melhoramentos", "valor": 0.0, "orcamento_anual": 2635.9}, {"mes": 7, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Obras e melhoramentos", "valor": 269.04, "orcamento_anual": 2635.9}, {"mes": 8, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Obras e melhoramentos", "valor": 0.0, "orcamento_anual": 2635.9}, {"mes": 9, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Obras e melhoramentos", "valor": 250.12, "orcamento_anual": 2635.9}, {"mes": 10, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Obras e melhoramentos", "valor": 299.65, "orcamento_anual": 2635.9}, {"mes": 11, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Obras e melhoramentos", "valor": 631.34, "orcamento_anual": 2635.9}, {"mes": 1, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Som e multimédia", "valor": 0.0, "orcamento_anual": 3081.57}, {"mes": 2, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Som e multimédia", "valor": 0.0, "orcamento_anual": 3081.57}, {"mes": 3, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Som e multimédia", "valor": 0.0, "orcamento_anual": 3081.57}, {"mes": 4, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Som e multimédia", "valor": 0.0, "orcamento_anual": 3081.57}, {"mes": 5, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Som e multimédia", "valor": 33.18, "orcamento_anual": 3081.57}, {"mes": 6, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Som e multimédia", "valor": 0.0, "orcamento_anual": 3081.57}, {"mes": 7, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Som e multimédia", "valor": 0.0, "orcamento_anual": 3081.57}, {"mes": 8, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Som e multimédia", "valor": 0.0, "orcamento_anual": 3081.57}, {"mes": 9, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Som e multimédia", "valor": 0.0, "orcamento_anual": 3081.57}, {"mes": 10, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Som e multimédia", "valor": 207.19, "orcamento_anual": 3081.57}, {"mes": 11, "tipo": "pagamento", "grupo": "Ministérios, obras e missões", "rubrica": "Som e multimédia", "valor": 47.48, "orcamento_anual": 3081.57}, {"mes": 1, "tipo": "neutro", "grupo": "Movimentos neutros", "rubrica": "Movimentos neutros (saldo)", "valor": 140.0, "orcamento_anual": null}, {"mes": 2, "tipo": "neutro", "grupo": "Movimentos neutros", "rubrica": "Movimentos neutros (saldo)", "valor": -200.0, "orcamento_anual": null}, {"mes": 3, "tipo": "neutro", "grupo": "Movimentos neutros", "rubrica": "Movimentos neutros (saldo)", "valor": 200.0, "orcamento_anual": null}, {"mes": 4, "tipo": "neutro", "grupo": "Movimentos neutros", "rubrica": "Movimentos neutros (saldo)", "valor": -773.0, "orcamento_anual": null}, {"mes": 5, "tipo": "neutro", "grupo": "Movimentos neutros", "rubrica": "Movimentos neutros (saldo)", "valor": 580.18, "orcamento_anual": null}, {"mes": 6, "tipo": "neutro", "grupo": "Movimentos neutros", "rubrica": "Movimentos neutros (saldo)", "valor": 0.0, "orcamento_anual": null}, {"mes": 7, "tipo": "neutro", "grupo": "Movimentos neutros", "rubrica": "Movimentos neutros (saldo)", "valor": 0.0, "orcamento_anual": null}, {"mes": 8, "tipo": "neutro", "grupo": "Movimentos neutros", "rubrica": "Movimentos neutros (saldo)", "valor": -43.92, "orcamento_anual": null}, {"mes": 9, "tipo": "neutro", "grupo": "Movimentos neutros", "rubrica": "Movimentos neutros (saldo)", "valor": -403.04, "orcamento_anual": null}, {"mes": 10, "tipo": "neutro", "grupo": "Movimentos neutros", "rubrica": "Movimentos neutros (saldo)", "valor": -16.61, "orcamento_anual": null}, {"mes": 11, "tipo": "neutro", "grupo": "Movimentos neutros", "rubrica": "Movimentos neutros (saldo)", "valor": 297.09, "orcamento_anual": null}], "extras": [{"departamento": "Assistentes", "valor": 221.13, "data": "2025-12-01", "nota": "Feita a compra das máquinas de contagem de dinheiro em 2025, mas a despesa só caiu em janeiro 2026"}, {"departamento": "Máquina Café", "valor": 287.56, "data": "2026-03-16", "nota": "Acordado com CFP - Martin - por mensagem Whatsapp: Compra máquina café em grão: Melhor preço café e sustentabilidade ambiental"}, {"departamento": "GLIEL", "valor": 612.0, "data": "2026-04-18", "nota": "Pedido de Compra de um Baixo: Aprovado por CFP e Presbitério"}, {"departamento": "GLIEL", "valor": 216.65, "data": "2026-01-01", "nota": "Arranjo Guitarra Taylor - Assumido pelo Presbiterio"}, {"departamento": "GLIEL", "valor": 255.7, "data": "2026-11-13", "nota": "Compra de peles para a bateria autorizadas pelo Presbitério e CFP"}], "notas": [{"mes": "2026-01", "enviado": "2026-02-07", "nota": "Em janeiro entraram mais 4 045,07 € de reembolso de IVA (11 080,97 € no total, fora dos recebimentos seletivos). Passam a existir \"movimentos neutros\" no mapa de tesouraria."}, {"mes": "2026-02", "enviado": "2026-03-04", "nota": "A este ritmo o ano fecharia perto de 78 mil €. Em 2025 o arranque foi parecido e o ano acabou em cerca de 93 mil €."}, {"mes": "2026-03", "enviado": "2026-04-08", "nota": "Ligeiramente abaixo do orçamento; com 3 meses ainda não dá para prever muito."}, {"mes": "2026-04", "enviado": "2026-05-06", "nota": "Projeção para o ano de 83 150 €, contra 87 233 € ao mesmo ritmo em 2025. O património não desceu."}, {"mes": "2026-05", "enviado": "2026-06-02", "nota": "Os 96 443 € do orçamento serão difíceis; ao ritmo atual chega-se a 85 017 €. Em 2025 setembro e dezembro fizeram a diferença."}, {"mes": "2026-06", "enviado": "2026-07-08", "nota": "Passa a comparar cada mês com o orçamento: 96 443,02 € a dividir por 12 dá 8 036 € por mês."}, {"mes": "2026-07", "enviado": "2026-08-08", "nota": "Pela primeira vez no ano, o mês igualou o orçamento."}, {"mes": "2026-08", "enviado": "2026-09-02", "nota": "Abaixo do orçamento mas perto de 2025. O património está acima do nível de janeiro."}, {"mes": "2026-09", "enviado": "2026-10-09", "nota": "Ofertas e transferências abaixo do orçamento; o património subiu mais de 5 mil € desde janeiro, o que atribui à disciplina nos custos."}, {"mes": "2026-10", "enviado": "2026-11-06", "nota": "Já não lhe parece realista chegar ao orçamento. Mais membros a contribuir por transferência do que na coleta."}, {"mes": "2026-11", "enviado": "2026-12-10", "nota": "Os 96 mil € parecem impossíveis; 81 mil € é realista. Os custos também ficam abaixo do orçamento. Não vê nada que exija ação."}], "orc2027": [{"rubrica": "Secretariado e limpeza", "grupo": "Administração e pessoal", "orcamento_2027": 1274.08}, {"rubrica": "Edifício (MEO, EDP, SMAS, seguro)", "grupo": "Administração e pessoal", "orcamento_2027": 5145}, {"rubrica": "Deslocações e transportes", "grupo": "Administração e pessoal", "orcamento_2027": 1000.86}, {"rubrica": "Gastos com pessoal", "grupo": "Administração e pessoal", "orcamento_2027": 71786.03}, {"rubrica": "4doze", "grupo": "Ministérios, obras e missões", "orcamento_2027": 200.0}, {"rubrica": "Assistentes", "grupo": "Ministérios, obras e missões", "orcamento_2027": 126.0}, {"rubrica": "Escola Bíblica Dominical", "grupo": "Ministérios, obras e missões", "orcamento_2027": 200.0}, {"rubrica": "Ensino e formação", "grupo": "Ministérios, obras e missões", "orcamento_2027": 2060.0}, {"rubrica": "Eventos", "grupo": "Ministérios, obras e missões", "orcamento_2027": 3400.0}, {"rubrica": "Grupo de Louvor", "grupo": "Ministérios, obras e missões", "orcamento_2027": 455.09}, {"rubrica": "Manutenção do templo", "grupo": "Ministérios, obras e missões", "orcamento_2027": 2356.7}, {"rubrica": "Missões gerais", "grupo": "Ministérios, obras e missões", "orcamento_2027": 3450.0}, {"rubrica": "Obras e melhoramentos", "grupo": "Ministérios, obras e missões", "orcamento_2027": 2635.9}, {"rubrica": "Som e multimédia", "grupo": "Ministérios, obras e missões", "orcamento_2027": 3081.57}], "comentarios": [{"n": 1, "tema": "Receitas", "comentario": "O orçamento só tem despesas. Se for equilibrado como em 2026, supõe 97 mil € de receitas, mas folhas e transferências deverão fechar 2026 perto de 82 mil €. Falta uma página de receitas com uma estimativa realista e a indicação de quanto do património se usa para cobrir a diferença."}, {"n": 2, "tema": "Ritmo de gasto", "comentario": "Em 2026 gastou-se 76,5 % do orçamento até novembro. Ao ritmo de 2026, as despesas de 2027 ficariam perto das receitas atuais; o orçamento de 97 mil € é mais alto do que o que a IEL tem efetivamente gasto."}, {"n": 3, "tema": "TSU", "comentario": "Duas linhas de TSU dizem 22,30 % e 19,70 %, mas os valores estão calculados a 33,3 % do vencimento. Se as percentagens indicadas forem as certas, a TSU está sobrestimada em cerca de 2 492 € por ano. Confirmar a taxa com quem processa os salários."}, {"n": 4, "tema": "Apoio da Câmara de Mafra", "comentario": "O resumo diz 1 000 €, mas a folha própria ainda diz 705 €. Em 2026 entraram 1 000 € em novembro."}, {"n": 5, "tema": "Obras e melhoramentos", "comentario": "O ar condicionado do piso -1 (1 000 €) e a placa publicitária (1 635,90 €) repetem-se tal e qual de 2026. Confirmar se já foram feitos; em 2026 gastou-se 1 996 € nesta rubrica."}, {"n": 6, "tema": "Som e multimédia", "comentario": "As duas televisões (2 250 €) repetem-se de 2026, ano em que se gastou 9 % deste orçamento. As peles da bateria (110 €) já foram compradas em novembro de 2026 como verba extra."}, {"n": 7, "tema": "Consumos gerais", "comentario": "Continuam orçamentadas cápsulas de café (95,10 €), mas em março de 2026 foi comprada uma máquina de café em grão."}, {"n": 8, "tema": "Água (SMAS)", "comentario": "O orçamento mantém 900 €, mas até novembro de 2026 já se gastaram 1 253 €."}, {"n": 9, "tema": "Seguro do edifício", "comentario": "Estão previstos 1 005 €, mas o mapa de tesouraria de 2026 não mostra nenhum pagamento até novembro. Confirmar se é pago em dezembro ou se está lançado noutra rubrica."}, {"n": 10, "tema": "Texto por atualizar", "comentario": "O cabeçalho diz \"Ano: 2026\", os salários aparecem como \"Salário 2026\" e a folha de som diz \"Orçamento Som e Multimédia 2025\". Há um erro #VALUE! no topo de todas as folhas."}]};</script>
+<script>
+/* Substitui, fora do Claude, a camada de dados do dashboard: lê os JSON embutidos,
+   calcula os valores derivados e desenha cada elemento marcado com data-draw. */
+(() => {
+  const DATA = window.IEL_DADOS || {};
+  const calcs = {}, draws = {}, cache = {};
+  const cs = getComputedStyle(document.documentElement);
+  const col = (n) => cs.getPropertyValue(n).trim();
+  window.dash = {
+    colors: [col('--serie-1'), col('--serie-2'), col('--serie-3')],
+    calc(id, o) { calcs[id] = o; },
+    loader() {},
+    data(id) {
+      if (cache[id]) return cache[id];
+      let out;
+      if (DATA[id]) out = {status: 'ok', data: DATA[id]};
+      else if (calcs[id]) {
+        try {
+          const args = calcs[id].inputs.map((i) => dash.data(i).data);
+          out = {status: 'ok', data: calcs[id].fn(...args)};
+        } catch (e) { console.error(id, e); out = {status: 'error', data: []}; }
+      } else out = {status: 'missing', data: []};
+      return (cache[id] = out);
+    },
+    draw(name, fn) { draws[name] = fn; },
+    onData(fn) { fn(); },
+    params() { return {}; },
+    setParams() {}, resetParams() {}, setLink() {}, refresh() {}
+  };
+  const run = () => document.querySelectorAll('[data-draw]').forEach((el) => {
+    const f = draws[el.getAttribute('data-draw')];
+    if (f) { try { f(el); } catch (e) { console.error(el.getAttribute('data-draw'), e); } }
+  });
+  window.addEventListener('DOMContentLoaded', run);
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); });
+})();
+
+</script>
+<script>
+{
+window.iel = (() => {
+  const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const MESES_L = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  const nf0 = new Intl.NumberFormat('pt-PT', {style: 'currency', currency: 'EUR', maximumFractionDigits: 0});
+  const nf2 = new Intl.NumberFormat('pt-PT', {style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const n0 = new Intl.NumberFormat('pt-PT', {maximumFractionDigits: 0});
+  const pf = new Intl.NumberFormat('pt-PT', {maximumFractionDigits: 1, minimumFractionDigits: 1});
+  const bad = (v) => v == null || isNaN(v);
+  const minus = (s) => s.replace('-', '−');
+  const eur0 = (v) => bad(v) ? '—' : minus(nf0.format(v));
+  const eur2 = (v) => bad(v) ? '—' : minus(nf2.format(v));
+  const sEur0 = (v) => bad(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + nf0.format(Math.abs(v));
+  const sEur2 = (v) => bad(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + nf2.format(Math.abs(v));
+  const sNum = (v) => bad(v) ? '' : (v > 0 ? '+' : v < 0 ? '−' : '') + n0.format(Math.abs(v));
+  const eurK = (v) => v === 0 ? '0' : (Math.abs(v) >= 1000 ? minus((Math.round(v / 100) / 10).toString().replace('.', ',')) + ' mil' : minus(String(v)));
+  const pct = (v, signed) => bad(v) ? '—' : (signed && v > 0 ? '+' : '') + minus(pf.format(v)) + ' %';
+  let ctx;
+  const measure = (labels) => {
+    ctx = ctx || document.createElement('canvas').getContext('2d');
+    ctx.font = '12px sans-serif';
+    return Math.ceil(d3.max(labels, (l) => ctx.measureText(String(l)).width) || 0);
+  };
+  const tip = (el) => {
+    const t = document.createElement('div');
+    t.className = 'iel-tip'; t.hidden = true; el.appendChild(t);
+    return {
+      show(lines, px, py) {
+        t.replaceChildren();
+        lines.forEach(([k, v], i) => {
+          const row = document.createElement('div');
+          if (i === 0) { const b = document.createElement('b'); b.textContent = k; row.appendChild(b); }
+          else { const s = document.createElement('span'); s.className = 'k'; s.textContent = k + ': '; row.appendChild(s); row.appendChild(document.createTextNode(v)); }
+          t.appendChild(row);
+        });
+        t.hidden = false;
+        const w = t.offsetWidth, W = el.clientWidth;
+        let x = px + 12; if (x + w > W) x = Math.max(0, px - w - 12);
+        t.style.left = x + 'px'; t.style.top = Math.max(0, py - 10) + 'px';
+      },
+      hide() { t.hidden = true; }
+    };
+  };
+  const placeholder = (el, status) => {
+    el.replaceChildren();
+    if (status === 'error') { const p = document.createElement('p'); p.className = 'iel-note'; p.textContent = 'Não foi possível carregar estes dados.'; el.appendChild(p); }
+    else el.textContent = '—';
+  };
+  const col = (c) => c === 'muted' ? 'var(--cds-chart-muted)' : c === 'bad' ? 'var(--cds-chart-status-critical)' : c === 'good' ? 'var(--color-ok)' : dash.colors[+c];
+  const grid = (svg, ticks, y, x1, x2) => svg.append('g').selectAll('line').data(ticks).join('line')
+    .attr('x1', x1).attr('x2', x2).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--cds-chart-grid)');
+  const yAxis = (svg, y, ticks, fmt, x) => svg.append('g').attr('transform', `translate(${x},0)`)
+    .call(d3.axisLeft(y).tickValues(ticks).tickFormat(fmt).tickSize(0).tickPadding(6)).call((a) => a.select('.domain').remove());
+  const ok = (d) => d && d.status === 'ok' && d.data && (!Array.isArray(d.data) || d.data.length);
+  return {MESES, MESES_L, eur0, eur2, sEur0, sEur2, sNum, eurK, pct, measure, tip, placeholder, col, grid, yAxis, ok};
+})();
+
+document.querySelectorAll('.iel-sw[data-c]').forEach((s) => { s.style.backgroundColor = iel.col(s.getAttribute('data-c')); });
+document.querySelectorAll('.iel-sw-dash[data-cb]').forEach((s) => { s.style.borderTopColor = iel.col(s.getAttribute('data-cb')); });
+
+}
+</script>
+<script>
+{
+dash.calc('mesTes', {
+  inputs: ['tesouraria'],
+  title: 'Recebimentos e pagamentos por mês (2026)',
+  description: 'Totais mensais do mapa de tesouraria: recebimentos, pagamentos sem movimentos neutros, movimentos neutros e saldo do mês.',
+  fn: (tesouraria) => {
+    const r2 = (v) => Math.round(v * 100) / 100;
+    return d3.range(1, 13).map((m) => {
+      const rows = tesouraria.filter((r) => +r.mes === m);
+      if (!rows.length) return null;
+      const rec = d3.sum(rows.filter((r) => r.tipo === 'recebimento'), (r) => +r.valor);
+      const pag = d3.sum(rows.filter((r) => r.tipo === 'pagamento'), (r) => +r.valor);
+      const neu = d3.sum(rows.filter((r) => r.tipo === 'neutro'), (r) => +r.valor);
+      return {mes: m, recebimentos: r2(rec), pagamentos: r2(pag), neutros: r2(neu), saldo: r2(rec - pag - neu)};
+    }).filter(Boolean);
+  }
+});
+
+dash.calc('resumo', {
+  inputs: ['mensal', 'tesouraria'],
+  title: 'Resumo de 2026',
+  description: 'Totais de 2026 até ao último mês com dados, comparados com 2025, com o orçamento e com o património de dezembro de 2025.',
+  fn: (mensal, tesouraria) => {
+    const r26 = mensal.filter((r) => +r.ano === 2026);
+    if (!r26.length) return [];
+    const n = d3.max(r26, (r) => +r.mes);
+    const rec26 = d3.sum(r26, (r) => +r.total);
+    const rec25 = d3.sum(mensal.filter((r) => +r.ano === 2025 && +r.mes <= n), (r) => +r.total);
+    const orcAno = +r26.find((r) => r.orcamento != null).orcamento * 12;
+    const prev = rec26 / n * 12;
+    const dez25rec = mensal.find((r) => +r.ano === 2025 && +r.mes === 12);
+    const prevDez = rec26 + (n < 12 && dez25rec ? +dez25rec.total : 0) + Math.max(0, 11 - n) * rec26 / n;
+    const ult = r26.find((r) => +r.mes === n);
+    const dez25 = mensal.find((r) => +r.ano === 2025 && +r.mes === 12);
+    const pagRows = tesouraria.filter((r) => r.tipo === 'pagamento');
+    const pag = d3.sum(pagRows, (r) => +r.valor);
+    const orcDesp = d3.sum(d3.rollups(pagRows, (v) => +v[0].orcamento_anual || 0, (r) => r.rubrica), (d) => d[1]);
+    const r1 = (v) => Math.round(v * 10) / 10;
+    return [{
+      ultimo_mes: ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][n - 1],
+      meses_com_dados: n,
+      rec_2026: Math.round(rec26),
+      rec_2025_periodo: Math.round(rec25),
+      var_pct: r1((rec26 / rec25 - 1) * 100),
+      previsao: Math.round(prev),
+      orc_ano: Math.round(orcAno),
+      falta_orc: Math.round(orcAno - prev),
+      prev_dez25: Math.round(prevDez),
+      falta_dez25: Math.round(orcAno - prevDez),
+      pag_2026: Math.round(pag),
+      orc_despesas: Math.round(orcDesp),
+      pag_pct: r1(pag / orcDesp * 100),
+      pct_esperado: r1(n / 12 * 100),
+      pat_atual: Math.round(+ult.patrimonio),
+      pat_dez25: Math.round(+dez25.patrimonio),
+      pat_var: Math.round(+ult.patrimonio - +dez25.patrimonio),
+      disponivel: Math.round(+ult.patrimonio - +ult.fundo_reserva)
+    }];
+  }
+});
+
+dash.calc('dif2025', {
+  inputs: ['mensal'],
+  title: 'Diferença face a 2025 por componente',
+  description: 'Folhas e transferências de janeiro até ao último mês de 2026, comparadas com os mesmos meses de 2025.',
+  fn: (mensal) => {
+    const n = d3.max(mensal.filter((r) => +r.ano === 2026), (r) => +r.mes);
+    if (!n) return [];
+    const s = (ano, k) => d3.sum(mensal.filter((r) => +r.ano === ano && +r.mes <= n), (r) => +r[k]);
+    return [['folhas', 'Folhas de coleta'], ['transferencias', 'Transferências']].map(([k, nome]) => {
+      const a = s(2025, k), b = s(2026, k);
+      return {componente: nome, v2025: Math.round(a * 100) / 100, v2026: Math.round(b * 100) / 100,
+        diferenca: Math.round((b - a) * 100) / 100, pct: Math.round((b / a - 1) * 1000) / 10};
+    });
+  }
+});
+
+dash.calc('acumulado', {
+  inputs: ['mensal'],
+  title: 'Acumulado do ano e previsão',
+  description: 'Soma corrida dos recebimentos de cada ano, o orçamento de 2026 acumulado em partes iguais, e duas previsões para o resto de 2026: ao ritmo médio e com o último mês igual ao de 2025.',
+  fn: (mensal) => {
+    const out = [];
+    const r2 = (v) => Math.round(v * 100) / 100;
+    [2024, 2025, 2026].forEach((ano) => {
+      let s = 0;
+      mensal.filter((r) => +r.ano === ano).sort((a, b) => a.mes - b.mes).forEach((r) => {
+        s += +r.total; out.push({serie: String(ano), mes: +r.mes, acumulado: r2(s)});
+      });
+    });
+    const r26 = mensal.filter((r) => +r.ano === 2026);
+    const o = r26.find((r) => r.orcamento != null);
+    if (o) for (let m = 1; m <= 12; m++) out.push({serie: 'Orçamento 2026', mes: m, acumulado: r2(+o.orcamento * m)});
+    const n = d3.max(r26, (r) => +r.mes);
+    if (n && n < 12) {
+      const tot = d3.sum(r26, (r) => +r.total), media = tot / n;
+      const dez25 = mensal.find((r) => +r.ano === 2025 && +r.mes === 12);
+      let a = tot, b = tot;
+      out.push({serie: 'Previsão: ritmo médio', mes: n, acumulado: r2(tot)});
+      out.push({serie: 'Previsão: dezembro como 2025', mes: n, acumulado: r2(tot)});
+      for (let m = n + 1; m <= 12; m++) {
+        a += media; b += (m === 12 && dez25) ? +dez25.total : media;
+        out.push({serie: 'Previsão: ritmo médio', mes: m, acumulado: r2(a)});
+        out.push({serie: 'Previsão: dezembro como 2025', mes: m, acumulado: r2(b)});
+      }
+    }
+    return out;
+  }
+});
+
+dash.calc('componentes', {
+  inputs: ['mensal'],
+  title: 'Folhas e transferências, 2025 e 2026',
+  description: 'Valor mensal das folhas de coleta e das transferências em 2025 e 2026.',
+  fn: (mensal) => {
+    const out = [];
+    mensal.filter((r) => +r.ano >= 2025).forEach((r) => {
+      out.push({serie: 'Folhas ' + r.ano, mes: +r.mes, valor: +r.folhas});
+      out.push({serie: 'Transferências ' + r.ano, mes: +r.mes, valor: +r.transferencias});
+    });
+    return out;
+  }
+});
+
+dash.calc('rubricas', {
+  inputs: ['tesouraria'],
+  title: 'Execução do orçamento por rubrica',
+  description: 'Gasto de janeiro até ao último mês em cada rubrica, face ao orçamento anual da rubrica.',
+  fn: (tesouraria) => d3.rollups(tesouraria.filter((r) => r.tipo === 'pagamento'), (v) => {
+    const gasto = d3.sum(v, (r) => +r.valor), orc = +v[0].orcamento_anual || 0;
+    return {rubrica: v[0].rubrica, grupo: v[0].grupo, gasto: Math.round(gasto * 100) / 100, orcamento: orc,
+      pct: orc > 0 ? Math.round(gasto / orc * 1000) / 10 : null};
+  }, (r) => r.rubrica).map((d) => d[1]).sort((a, b) => b.orcamento - a.orcamento)
+});
+
+dash.calc('patvar', {
+  inputs: ['mensal'],
+  title: 'Património e variação mensal',
+  description: 'Património no fim de cada mês, a diferença para o mês anterior e o valor acima do fundo de reserva.',
+  fn: (mensal) => {
+    const rows = mensal.filter((r) => r.patrimonio != null).sort((a, b) => a.periodo < b.periodo ? -1 : 1);
+    return rows.map((r, i) => ({periodo: r.periodo, patrimonio: +r.patrimonio,
+      variacao: i ? Math.round((+r.patrimonio - +rows[i - 1].patrimonio) * 100) / 100 : null,
+      disponivel: Math.round((+r.patrimonio - +r.fundo_reserva) * 100) / 100}));
+  }
+});
+
+dash.calc('tabela2026', {
+  inputs: ['mensal', 'mesTes'],
+  title: 'Mês a mês em 2026',
+  description: 'Cada mês de 2026: folhas, transferências, diferença para o orçamento mensal, recebimentos e pagamentos totais, saldo e património.',
+  fn: (mensal, mesTes) => {
+    const meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+    return mensal.filter((r) => +r.ano === 2026).sort((a, b) => a.mes - b.mes).map((r) => {
+      const t = (mesTes || []).find((q) => +q.mes === +r.mes) || {};
+      return {periodo: r.periodo, mes_nome: meses[r.mes - 1], folhas: +r.folhas, transferencias: +r.transferencias,
+        desvio: Math.round((+r.total - +r.orcamento) * 100) / 100,
+        recebimentos: t.recebimentos ?? null, pagamentos: t.pagamentos ?? null, saldo: t.saldo ?? null,
+        patrimonio: +r.patrimonio};
+    });
+  }
+});
+
+}
+</script>
+<script>
+{
+(() => {
+  const txt = (name, f, cls) => dash.draw(name, (el) => {
+    const d = dash.data('resumo');
+    el.classList.remove('iel-good', 'iel-bad');
+    if (!iel.ok(d)) { el.textContent = '—'; return; }
+    const row = d.data[0];
+    el.textContent = f(row);
+    if (cls) { const c = cls(row); if (c) el.classList.add(c === 'good' ? 'iel-good' : 'iel-bad'); }
+  });
+  const mes3 = (r) => r.ultimo_mes.slice(0, 3);
+  txt('t-mes', (r) => r.ultimo_mes);
+  txt('t-rec', (r) => iel.eur0(r.rec_2026));
+  txt('t-var', (r) => iel.pct(r.var_pct, true));
+  txt('t-prev', (r) => iel.eur0(r.previsao));
+  txt('t-falta', (r) => iel.eur0(r.falta_orc));
+  txt('t-pag', (r) => iel.pct(r.pag_pct));
+  txt('t-pat', (r) => iel.eur0(r.pat_var));
+  txt('k-mes1', mes3); txt('k-mes2', mes3); txt('k-mes3', mes3); txt('d-mes', mes3);
+  txt('k-rec', (r) => iel.eur0(r.rec_2026));
+  txt('k-var', (r) => iel.pct(r.var_pct, true), (r) => r.var_pct >= 0 ? 'good' : 'bad');
+  txt('k-rec25', (r) => iel.eur0(r.rec_2025_periodo));
+  txt('k-prev', (r) => iel.eur0(r.previsao));
+  txt('k-orc', (r) => iel.eur0(r.orc_ano));
+  txt('k-falta', (r) => iel.eur0(r.falta_orc), (r) => r.falta_orc > 0 ? 'bad' : 'good');
+  txt('k-pag', (r) => iel.eur0(r.pag_2026));
+  txt('k-pagpct', (r) => iel.pct(r.pag_pct), (r) => r.pag_pct <= r.pct_esperado ? 'good' : 'bad');
+  txt('k-pagesp', (r) => iel.pct(r.pct_esperado));
+  txt('k-pat', (r) => iel.eur0(r.pat_atual));
+  txt('k-patvar', (r) => iel.sEur0(r.pat_var), (r) => r.pat_var >= 0 ? 'good' : 'bad');
+  txt('k-disp', (r) => iel.eur0(r.disponivel));
+  txt('a-prev', (r) => iel.eur0(r.previsao));
+  txt('a-dez', (r) => iel.eur0(r.prev_dez25));
+  txt('a-faltadez', (r) => iel.eur0(r.falta_dez25));
+  txt('r-esp', (r) => iel.pct(r.pct_esperado));
+})();
+
+/* ---------- Recebimentos por mês ---------- */
+dash.draw('ch-mensal', (el) => {
+  const d = dash.data('mensal');
+  if (d.status !== 'ok') { iel.placeholder(el, d.status); return; }
+  el.replaceChildren();
+  const r26 = d.data.filter((r) => +r.ano === 2026);
+  const r25 = new Map(d.data.filter((r) => +r.ano === 2025).map((r) => [+r.mes, +r.total]));
+  const orc = r26.length ? +r26[0].orcamento : 0;
+  const W = Math.max(280, el.clientWidth), H = 270;
+  const y = d3.scaleLinear().domain([0, d3.max([...r26.map((r) => +r.total), ...r25.values(), orc]) * 1.12]).nice();
+  const ticks = y.ticks(5);
+  const m = {t: 16, r: 6, b: 24, l: iel.measure(ticks.map(iel.eurK)) + 12};
+  y.range([H - m.b, m.t]);
+  const x = d3.scaleBand().domain(d3.range(1, 13)).range([m.l, W - m.r]).padding(0.22);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Folhas e transferências de cada mês de 2026, ao lado do total do mesmo mês em 2025, com o orçamento mensal');
+  iel.grid(svg, ticks, y, m.l, W - m.r);
+  const bw = x.bandwidth(), w26 = bw * 0.66, w25 = bw * 0.26;
+  r25.forEach((v, mm) => {
+    svg.append('rect').attr('x', x(mm) + bw - w25).attr('width', w25).attr('y', y(v)).attr('height', y(0) - y(v)).style('fill', 'var(--cds-chart-muted)');
+  });
+  const showLbl = W >= 480;
+  r26.forEach((r) => {
+    const xb = x(+r.mes), f = +r.folhas, t = +r.transferencias;
+    svg.append('rect').attr('x', xb).attr('width', w26).attr('y', y(f)).attr('height', y(0) - y(f)).style('fill', dash.colors[0]);
+    svg.append('rect').attr('x', xb).attr('width', w26).attr('y', y(f + t)).attr('height', y(f) - y(f + t)).style('fill', dash.colors[1]);
+    if (showLbl && orc) {
+      const dv = f + t - orc;
+      svg.append('text').attr('class', 'lbl ' + (dv >= 0 ? 'lbl-good' : 'lbl-bad')).attr('x', xb + w26 / 2).attr('y', y(Math.max(f + t, orc)) - 4)
+        .attr('text-anchor', 'middle').text(iel.sNum(dv));
+    }
+  });
+  if (orc) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(orc)).attr('y2', y(orc))
+    .style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 1.5).style('stroke-dasharray', '5 4');
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((mm) => iel.MESES[mm - 1]).tickSizeOuter(0));
+  iel.yAxis(svg, y, ticks, iel.eurK, m.l);
+  const tp = iel.tip(el);
+  svg.append('g').selectAll('rect').data(d3.range(1, 13)).join('rect')
+    .attr('x', (mm) => x(mm) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t)
+    .style('fill', 'transparent')
+    .on('pointermove', (ev, mm) => {
+      const r = r26.find((q) => +q.mes === mm);
+      const [px, py] = d3.pointer(ev, el);
+      const lines = [[iel.MESES_L[mm - 1], '']];
+      if (r) lines.push(['Folhas', iel.eur2(+r.folhas)], ['Transferências', iel.eur2(+r.transferencias)], ['Total 2026', iel.eur2(+r.total)],
+        ['Face ao orçamento', iel.sEur2(+r.total - +r.orcamento)]);
+      else lines.push(['2026', 'sem dados ainda']);
+      if (r25.has(mm)) lines.push(['Total 2025', iel.eur2(r25.get(mm))]);
+      tp.show(lines, px, py);
+    })
+    .on('pointerleave', () => tp.hide());
+});
+
+/* ---------- Diferença face a 2025 ---------- */
+dash.draw('ch-dif', (el) => {
+  const d = dash.data('dif2025');
+  if (!iel.ok(d)) { iel.placeholder(el, d.status); return; }
+  el.replaceChildren();
+  const rows = d.data;
+  const W = Math.max(280, el.clientWidth), rowH = 44, H = rows.length * rowH + 30;
+  const labW = iel.measure(rows.map((r) => r.componente)) + 12;
+  const valW = iel.measure(rows.map((r) => iel.sEur0(r.diferenca) + ' (' + iel.pct(r.pct, true) + ')')) + 10;
+  const ext = d3.max(rows, (r) => Math.abs(r.diferenca)) || 1;
+  const x = d3.scaleLinear().domain([-ext, ext]).range([labW + valW, W - valW]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Diferença das folhas de coleta e das transferências entre 2026 e 2025');
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 4).attr('y2', H - 22).style('stroke', 'var(--cds-chart-axis)');
+  rows.forEach((r, i) => {
+    const yc = 8 + i * rowH, v = r.diferenca;
+    svg.append('text').attr('class', 'lbl-strong').attr('x', 0).attr('y', yc + 15).text(r.componente);
+    svg.append('rect').attr('x', Math.min(x(0), x(v))).attr('width', Math.max(1, Math.abs(x(v) - x(0)))).attr('y', yc).attr('height', 22)
+      .style('fill', v < 0 ? 'var(--cds-chart-status-critical)' : dash.colors[0]);
+    svg.append('text').attr('class', 'lbl-strong').attr('x', v < 0 ? x(v) - 6 : x(v) + 6).attr('y', yc + 15)
+      .attr('text-anchor', v < 0 ? 'end' : 'start').text(iel.sEur0(v) + ' (' + iel.pct(r.pct, true) + ')');
+  });
+  svg.append('text').attr('class', 'lbl').attr('x', x(0)).attr('y', H - 6).attr('text-anchor', 'middle').text('igual a 2025');
+  const tp = iel.tip(el);
+  svg.selectAll('rect.hit').data(rows).join('rect').attr('class', 'hit').attr('x', 0).attr('width', W)
+    .attr('y', (r, i) => 4 + i * rowH).attr('height', rowH - 8).style('fill', 'transparent')
+    .on('pointermove', (ev, r) => { const [px, py] = d3.pointer(ev, el); tp.show([[r.componente, ''], ['2025', iel.eur2(r.v2025)], ['2026', iel.eur2(r.v2026)], ['Diferença', iel.sEur2(r.diferenca)]], px, py); })
+    .on('pointerleave', () => tp.hide());
+});
+
+/* ---------- Gráfico de linhas genérico ---------- */
+window.ielLines = (el, rows, keyField, valField, series, yFmt, tipFmt, label) => {
+  const W = Math.max(280, el.clientWidth), H = 240;
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r[valField]) * 1.05]).nice();
+  const ticks = y.ticks(5);
+  const m = {t: 10, r: 10, b: 24, l: iel.measure(ticks.map(yFmt)) + 12};
+  y.range([H - m.b, m.t]);
+  const x = d3.scalePoint().domain(d3.range(1, 13)).range([m.l, W - m.r]).padding(0.3);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', label);
+  iel.grid(svg, ticks, y, m.l, W - m.r);
+  const line = d3.line().x((r) => x(+r.mes)).y((r) => y(+r[valField]));
+  series.forEach((s) => {
+    const pts = rows.filter((r) => String(r[keyField]) === s.key).sort((a, b) => a.mes - b.mes);
+    if (!pts.length) return;
+    const p = svg.append('path').attr('d', line(pts)).style('fill', 'none').style('stroke', s.color).style('stroke-width', s.dash ? 1.75 : 2.25);
+    if (s.dash) p.style('stroke-dasharray', '5 4');
+    if (s.dots !== false && !s.dash) svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (r) => x(+r.mes)).attr('cy', (r) => y(+r[valField])).attr('r', 2.5).style('fill', s.color);
+    if (s.end) { const last = pts[pts.length - 1]; svg.append('circle').attr('cx', x(+last.mes)).attr('cy', y(+last[valField])).attr('r', 3).style('fill', s.color); }
+  });
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((mm) => iel.MESES[mm - 1]).tickSizeOuter(0));
+  iel.yAxis(svg, y, ticks, yFmt, m.l);
+  const tp = iel.tip(el);
+  const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)').style('opacity', 0);
+  svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const [mx] = d3.pointer(ev);
+      const mm = d3.least(d3.range(1, 13), (k) => Math.abs(x(k) - mx));
+      guide.attr('x1', x(mm)).attr('x2', x(mm)).style('opacity', 1);
+      const lines = [[iel.MESES_L[mm - 1], '']];
+      series.forEach((s) => { const r = rows.find((q) => String(q[keyField]) === s.key && +q.mes === mm); if (r && !(s.skipFirst && rows.some((q) => String(q[keyField]) === s.key && +q.mes < mm) === false)) lines.push([s.label, tipFmt(+r[valField])]); });
+      const [px, py] = d3.pointer(ev, el);
+      tp.show(lines, px, py);
+    })
+    .on('pointerleave', () => { tp.hide(); guide.style('opacity', 0); });
+};
+
+dash.draw('ch-acum', (el) => {
+  const d = dash.data('acumulado');
+  if (!iel.ok(d)) { iel.placeholder(el, d.status); return; }
+  el.replaceChildren();
+  ielLines(el, d.data, 'serie', 'acumulado', [
+    {key: 'Orçamento 2026', label: 'Orçamento', color: 'var(--cds-chart-reference)', dash: true},
+    {key: '2024', label: '2024', color: 'var(--cds-chart-muted)'},
+    {key: '2025', label: '2025', color: dash.colors[1]},
+    {key: 'Previsão: dezembro como 2025', label: 'Previsão (dez. como 2025)', color: dash.colors[0], dash: true, end: true, skipFirst: true},
+    {key: 'Previsão: ritmo médio', label: 'Previsão (ritmo médio)', color: dash.colors[0], dash: true, end: true, skipFirst: true},
+    {key: '2026', label: '2026', color: dash.colors[0]}
+  ], iel.eurK, iel.eur0, 'Recebimentos acumulados em 2024, 2025 e 2026, com o orçamento de 2026 e duas previsões para dezembro');
+});
+
+dash.draw('ch-comp', (el) => {
+  const d = dash.data('componentes');
+  if (!iel.ok(d)) { iel.placeholder(el, d.status); return; }
+  el.replaceChildren();
+  ielLines(el, d.data, 'serie', 'valor', [
+    {key: 'Folhas 2025', label: 'Folhas 2025', color: dash.colors[0], dash: true},
+    {key: 'Transferências 2025', label: 'Transferências 2025', color: dash.colors[1], dash: true},
+    {key: 'Folhas 2026', label: 'Folhas 2026', color: dash.colors[0]},
+    {key: 'Transferências 2026', label: 'Transferências 2026', color: dash.colors[1]}
+  ], iel.eurK, iel.eur2, 'Folhas de coleta e transferências de cada mês, em 2025 e em 2026');
+});
+
+/* ---------- Recebimentos e pagamentos ---------- */
+dash.draw('ch-recpag', (el) => {
+  const d = dash.data('mesTes');
+  if (!iel.ok(d)) { iel.placeholder(el, d.status); return; }
+  el.replaceChildren();
+  const rows = d.data;
+  const W = Math.max(280, el.clientWidth), H = 260;
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.recebimentos, r.pagamentos)) * 1.1]).nice();
+  const ticks = y.ticks(5);
+  const m = {t: 16, r: 6, b: 24, l: iel.measure(ticks.map(iel.eurK)) + 12};
+  y.range([H - m.b, m.t]);
+  const x = d3.scaleBand().domain(d3.range(1, 13)).range([m.l, W - m.r]).padding(0.22);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Recebimentos totais e pagamentos de cada mês de 2026, com o saldo do mês');
+  iel.grid(svg, ticks, y, m.l, W - m.r);
+  const bw = x.bandwidth() / 2;
+  const showLbl = W >= 480;
+  rows.forEach((r) => {
+    svg.append('rect').attr('x', x(r.mes)).attr('width', bw - 1).attr('y', y(r.recebimentos)).attr('height', y(0) - y(r.recebimentos)).style('fill', dash.colors[0]);
+    svg.append('rect').attr('x', x(r.mes) + bw).attr('width', bw - 1).attr('y', y(r.pagamentos)).attr('height', y(0) - y(r.pagamentos)).style('fill', dash.colors[2]);
+    if (showLbl) svg.append('text').attr('class', 'lbl ' + (r.saldo >= 0 ? 'lbl-good' : 'lbl-bad')).attr('x', x(r.mes) + bw).attr('y', y(Math.max(r.recebimentos, r.pagamentos)) - 4)
+      .attr('text-anchor', 'middle').text(iel.sNum(r.saldo));
+  });
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((mm) => iel.MESES[mm - 1]).tickSizeOuter(0));
+  iel.yAxis(svg, y, ticks, iel.eurK, m.l);
+  const tp = iel.tip(el);
+  svg.append('g').selectAll('rect').data(d3.range(1, 13)).join('rect')
+    .attr('x', (mm) => x(mm) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t)
+    .style('fill', 'transparent')
+    .on('pointermove', (ev, mm) => {
+      const r = rows.find((q) => q.mes === mm);
+      const [px, py] = d3.pointer(ev, el);
+      tp.show(r ? [[iel.MESES_L[mm - 1], ''], ['Recebimentos', iel.eur2(r.recebimentos)], ['Pagamentos', iel.eur2(r.pagamentos)],
+        ['Movimentos neutros', iel.eur2(r.neutros)], ['Saldo do mês', iel.sEur2(r.saldo)]] : [[iel.MESES_L[mm - 1], ''], ['2026', 'sem dados ainda']], px, py);
+    })
+    .on('pointerleave', () => tp.hide());
+  if (showLbl) svg.append('text').attr('class', 'lbl').attr('x', W - m.r).attr('y', 10).attr('text-anchor', 'end').text('número = saldo do mês');
+});
+
+/* ---------- Execução por rubrica ---------- */
+dash.draw('ch-rub', (el) => {
+  const d = dash.data('rubricas'), rs = dash.data('resumo');
+  if (!iel.ok(d)) { iel.placeholder(el, d.status); return; }
+  el.replaceChildren();
+  const rows = d.data.filter((r) => r.orcamento > 0);
+  const esp = iel.ok(rs) ? rs.data[0].pct_esperado : null;
+  const W = Math.max(280, el.clientWidth), rowH = 28;
+  const labW = Math.min(W * 0.45, iel.measure(rows.map((r) => r.rubrica)) + 12);
+  const valW = iel.measure(rows.map((r) => iel.pct(r.pct))) + 10;
+  const maxP = Math.max(100, d3.max(rows, (r) => r.pct) || 100);
+  const H = rows.length * rowH + 26;
+  const x = d3.scaleLinear().domain([0, maxP]).range([labW, W - valW]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Percentagem do orçamento anual já gasta em cada rubrica de despesa');
+  [0, 100].concat(maxP > 200 ? [200, 300] : []).filter((v) => v <= maxP).forEach((v) => {
+    svg.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', 0).attr('y2', H - 20).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('text').attr('class', 'lbl').attr('x', x(v)).attr('y', H - 6).attr('text-anchor', 'middle').text(v + ' %');
+  });
+  const ctx = document.createElement('canvas').getContext('2d'); ctx.font = '12px sans-serif';
+  const fit = (s) => { if (ctx.measureText(s).width <= labW - 10) return s; while (s.length > 3 && ctx.measureText(s + '…').width > labW - 10) s = s.slice(0, -1); return s + '…'; };
+  rows.forEach((r, i) => {
+    const yc = i * rowH + 4, over = r.pct > 100;
+    svg.append('text').attr('class', 'lbl-strong').attr('x', 0).attr('y', yc + 14).text(fit(r.rubrica));
+    svg.append('rect').attr('x', x(0)).attr('width', Math.max(1, x(Math.min(r.pct, maxP)) - x(0))).attr('y', yc + 2).attr('height', rowH - 10)
+      .style('fill', over ? 'var(--cds-chart-status-critical)' : dash.colors[0]);
+    svg.append('text').attr('class', 'lbl-strong').attr('x', x(Math.min(r.pct, maxP)) + 5).attr('y', yc + 14).text(iel.pct(r.pct));
+  });
+  if (esp != null) svg.append('line').attr('x1', x(esp)).attr('x2', x(esp)).attr('y1', 0).attr('y2', H - 20)
+    .style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 1.5).style('stroke-dasharray', '5 4');
+  const tp = iel.tip(el);
+  svg.selectAll('rect.hit').data(rows).join('rect').attr('class', 'hit').attr('x', 0).attr('width', W)
+    .attr('y', (r, i) => i * rowH + 4).attr('height', rowH - 4).style('fill', 'transparent')
+    .on('pointermove', (ev, r) => { const [px, py] = d3.pointer(ev, el);
+      tp.show([[r.rubrica, ''], ['Gasto', iel.eur2(r.gasto)], ['Orçamento anual', iel.eur2(r.orcamento)], ['Gasto do orçamento', iel.pct(r.pct)], ['Falta gastar', iel.eur2(r.orcamento - r.gasto)]], px, py); })
+    .on('pointerleave', () => tp.hide());
+});
+
+/* ---------- Património ---------- */
+dash.draw('ch-pat', (el) => {
+  const d = dash.data('patvar');
+  if (!iel.ok(d)) { iel.placeholder(el, d.status); return; }
+  el.replaceChildren();
+  const rows = d.data;
+  const W = Math.max(280, el.clientWidth), H = 300, gap = 14, hTop = 190;
+  const yT = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.patrimonio) * 1.05]).nice();
+  const ticksT = yT.ticks(4);
+  const vext = d3.max(rows, (r) => Math.abs(r.variacao || 0)) || 1;
+  const yB = d3.scaleLinear().domain([-vext, vext]).nice();
+  const ticksB = yB.ticks(3);
+  const m = {t: 10, r: 6, b: 24, l: Math.max(iel.measure(ticksT.map(iel.eurK)), iel.measure(ticksB.map(iel.eurK))) + 12};
+  yT.range([hTop, m.t]); yB.range([H - m.b, hTop + gap + 6]);
+  const x = d3.scaleBand().domain(rows.map((r) => r.periodo)).range([m.l, W - m.r]).padding(0.2);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Património no fim de cada mês desde janeiro de 2025 e quanto subiu ou desceu em cada mês');
+  iel.grid(svg, ticksT, yT, m.l, W - m.r);
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yT(32000)).attr('y2', yT(32000))
+    .style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 1.5).style('stroke-dasharray', '5 4');
+  const cx = (r) => x(r.periodo) + x.bandwidth() / 2;
+  svg.append('path').attr('d', d3.line().x(cx).y((r) => yT(r.patrimonio))(rows)).style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2.25);
+  svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', cx).attr('cy', (r) => yT(r.patrimonio)).attr('r', 2.5).style('fill', dash.colors[0]);
+  const last = rows[rows.length - 1];
+  iel.yAxis(svg, yT, ticksT, iel.eurK, m.l);
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yB(0)).attr('y2', yB(0)).style('stroke', 'var(--cds-chart-axis)');
+  rows.filter((r) => r.variacao != null).forEach((r) => {
+    svg.append('rect').attr('x', x(r.periodo)).attr('width', x.bandwidth()).attr('y', Math.min(yB(0), yB(r.variacao)))
+      .attr('height', Math.max(1, Math.abs(yB(r.variacao) - yB(0)))).style('fill', r.variacao >= 0 ? 'var(--color-ok)' : 'var(--cds-chart-status-critical)');
+  });
+  iel.yAxis(svg, yB, ticksB, iel.eurK, m.l);
+  const every = W < 520 ? 6 : 3;
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x)
+    .tickValues(rows.map((r) => r.periodo).filter((p) => (+p.slice(5) - 1) % every === 0))
+    .tickFormat((p) => iel.MESES[+p.slice(5) - 1] + ' ' + p.slice(2, 4)).tickSize(0).tickPadding(6)).call((a) => a.select('.domain').remove());
+  const tp = iel.tip(el);
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', (r) => x(r.periodo) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b)
+    .style('fill', 'transparent')
+    .on('pointermove', (ev, r) => {
+      const [px, py] = d3.pointer(ev, el);
+      tp.show([[iel.MESES_L[+r.periodo.slice(5) - 1] + ' de ' + r.periodo.slice(0, 4), ''], ['Património', iel.eur2(r.patrimonio)],
+        ['Variação no mês', r.variacao == null ? '—' : iel.sEur2(r.variacao)], ['Acima do fundo de reserva', iel.eur2(r.disponivel)]], px, py);
+    })
+    .on('pointerleave', () => tp.hide());
+});
+
+/* ---------- Tabelas ---------- */
+const ielEmptyRow = (tb, n, status) => { const td = tb.insertRow().insertCell(); td.colSpan = n; td.textContent = status === 'error' ? 'Não foi possível carregar estes dados.' : '—'; };
+
+dash.draw('tb-2026', (tb) => {
+  const d = dash.data('tabela2026');
+  tb.replaceChildren();
+  if (!iel.ok(d)) { ielEmptyRow(tb, 8, d.status); return; }
+  d.data.forEach((r) => {
+    const tr = tb.insertRow(); tr.setAttribute('data-key', r.periodo);
+    tr.insertCell().textContent = r.mes_nome;
+    tr.insertCell().textContent = iel.eur2(r.folhas);
+    tr.insertCell().textContent = iel.eur2(r.transferencias);
+    const dv = tr.insertCell(); dv.textContent = iel.sEur2(r.desvio); dv.className = r.desvio >= 0 ? 'iel-good' : 'iel-bad';
+    tr.insertCell().textContent = iel.eur2(r.recebimentos);
+    tr.insertCell().textContent = iel.eur2(r.pagamentos);
+    const s = tr.insertCell(); s.textContent = iel.sEur2(r.saldo); if (r.saldo != null) s.className = r.saldo >= 0 ? 'iel-good' : 'iel-bad';
+    tr.insertCell().textContent = iel.eur2(r.patrimonio);
+  });
+});
+
+dash.draw('tb-notas', (tb) => {
+  const d = dash.data('notas');
+  tb.replaceChildren();
+  if (!iel.ok(d)) { ielEmptyRow(tb, 3, d.status); return; }
+  const fmt = d3.utcFormat('%d/%m/%Y');
+  d.data.forEach((r) => {
+    const tr = tb.insertRow(); tr.setAttribute('data-key', r.mes);
+    tr.insertCell().textContent = iel.MESES[+String(r.mes).slice(5) - 1] + ' ' + String(r.mes).slice(0, 4);
+    tr.insertCell().textContent = fmt(new Date(r.enviado + 'T00:00:00Z'));
+    tr.insertCell().textContent = r.nota;
+  });
+});
+
+dash.draw('tb-extras', (tb) => {
+  const d = dash.data('extras');
+  tb.replaceChildren();
+  if (!iel.ok(d)) { ielEmptyRow(tb, 4, d.status); return; }
+  const fmt = d3.utcFormat('%d/%m/%Y');
+  d.data.slice().sort((a, b) => a.data < b.data ? -1 : 1).forEach((r) => {
+    const tr = tb.insertRow(); tr.setAttribute('data-key', encodeURIComponent(r.data) + ',' + encodeURIComponent(r.departamento));
+    tr.insertCell().textContent = r.data ? fmt(new Date(r.data + 'T00:00:00Z')) : '—';
+    tr.insertCell().textContent = r.departamento;
+    const v = tr.insertCell(); v.className = 'n'; v.textContent = iel.eur2(r.valor);
+    tr.insertCell().textContent = r.nota;
+  });
+});
+
+}
+</script>
+<script>
+{
+dash.calc('comp2027', {
+  inputs: ['tesouraria', 'orc2027'],
+  title: 'Orçamento 2027 face a 2026',
+  description: 'Para cada rubrica: orçamento de 2026, gasto de 2026 até ao último mês e a esse ritmo para o ano inteiro, e orçamento de 2027.',
+  fn: (tesouraria, orc2027) => {
+    const pag = tesouraria.filter((r) => r.tipo === 'pagamento');
+    const n = d3.max(tesouraria, (r) => +r.mes) || 12;
+    const r2 = (v) => Math.round(v * 100) / 100;
+    return orc2027.map((o) => {
+      const rs = pag.filter((r) => r.rubrica === o.rubrica);
+      const gasto = d3.sum(rs, (r) => +r.valor);
+      const o26 = rs.length ? +rs[0].orcamento_anual || 0 : 0;
+      return {rubrica: o.rubrica, grupo: o.grupo, orcamento_2026: r2(o26), gasto_2026: r2(gasto),
+        ritmo_2026: r2(gasto / n * 12), orcamento_2027: +o.orcamento_2027, diferenca: r2(+o.orcamento_2027 - o26)};
+    });
+  }
+});
+
+dash.calc('resumo2027', {
+  inputs: ['tesouraria', 'orc2027', 'mensal'],
+  title: 'Orçamento 2027: totais',
+  description: 'Total do orçamento de 2027 face ao de 2026, e o que acontece se receitas e despesas de 2027 seguirem o ritmo de 2026.',
+  fn: (tesouraria, orc2027, mensal) => {
+    const n = d3.max(tesouraria, (r) => +r.mes) || 12;
+    const pag = tesouraria.filter((r) => r.tipo === 'pagamento');
+    const orc26 = d3.sum(d3.rollups(pag, (v) => +v[0].orcamento_anual || 0, (r) => r.rubrica), (d) => d[1]);
+    const orc27 = d3.sum(orc2027, (r) => +r.orcamento_2027);
+    const despRitmo = d3.sum(pag, (r) => +r.valor) / n * 12;
+    const r26 = mensal.filter((r) => +r.ano === 2026);
+    const m26 = d3.max(r26, (r) => +r.mes) || 12;
+    const recRitmo = d3.sum(r26, (r) => +r.total) / m26 * 12;
+    return [{orc_2027: Math.round(orc27), orc_2026: Math.round(orc26), dif: Math.round(orc27 - orc26),
+      dif_pct: Math.round((orc27 / orc26 - 1) * 1000) / 10, desp_ritmo: Math.round(despRitmo), rec_ritmo: Math.round(recRitmo),
+      saldo_orc: Math.round(recRitmo - orc27), saldo_ritmo: Math.round(recRitmo - despRitmo)}];
+  }
+});
+
+(() => {
+  const txt = (name, f, cls) => dash.draw(name, (el) => {
+    const d = dash.data('resumo2027');
+    el.classList.remove('iel-good', 'iel-bad');
+    if (!iel.ok(d)) { el.textContent = '—'; return; }
+    const r = d.data[0];
+    el.textContent = f(r);
+    if (cls) { const c = cls(r); if (c) el.classList.add(c === 'good' ? 'iel-good' : 'iel-bad'); }
+  });
+  txt('o-total', (r) => iel.eur0(r.orc_2027));
+  txt('o-total2', (r) => iel.eur0(r.orc_2027));
+  txt('o-dif', (r) => iel.sEur0(r.dif) + ' (' + iel.pct(r.dif_pct, true) + ')');
+  txt('o-26', (r) => iel.eur0(r.orc_2026));
+  txt('o-rec', (r) => iel.eur0(r.rec_ritmo));
+  txt('o-rec2', (r) => iel.eur0(r.rec_ritmo));
+  txt('o-desp', (r) => iel.eur0(r.desp_ritmo));
+  txt('o-desp2', (r) => iel.eur0(r.desp_ritmo));
+  txt('o-saldo', (r) => iel.sEur0(r.saldo_orc), (r) => r.saldo_orc >= 0 ? 'good' : 'bad');
+  txt('o-saldo2', (r) => iel.sEur0(r.saldo_orc), (r) => r.saldo_orc >= 0 ? 'good' : 'bad');
+  txt('o-saldor', (r) => iel.sEur0(r.saldo_ritmo), (r) => r.saldo_ritmo >= 0 ? 'good' : 'bad');
+  txt('o-saldor2', (r) => iel.sEur0(r.saldo_ritmo), (r) => r.saldo_ritmo >= 0 ? 'good' : 'bad');
+})();
+
+const ielO27 = (el, grupo) => {
+  const d = dash.data('comp2027');
+  if (!iel.ok(d)) { iel.placeholder(el, d.status); return; }
+  el.replaceChildren();
+  const rows = d.data.filter((r) => r.grupo === grupo).sort((a, b) => b.orcamento_2027 - a.orcamento_2027);
+  const W = Math.max(260, el.clientWidth), rowH = 30, H = rows.length * rowH + 24;
+  const labW = Math.min(W * 0.42, iel.measure(rows.map((r) => r.rubrica)) + 12);
+  const valW = iel.measure(rows.map((r) => iel.eur0(r.orcamento_2027))) + 12;
+  const max = d3.max(rows, (r) => Math.max(r.orcamento_2027, r.orcamento_2026, r.ritmo_2026)) || 1;
+  const x = d3.scaleLinear().domain([0, max]).nice(4).range([labW, W - valW]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Orçamento de 2027 por rubrica (' + grupo + '), com o orçamento de 2026 e o gasto de 2026 ao ritmo anual');
+  x.ticks(4).forEach((t) => {
+    svg.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', 0).attr('y2', H - 20).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('text').attr('class', 'lbl').attr('x', x(t)).attr('y', H - 6).attr('text-anchor', 'middle').text(iel.eurK(t));
+  });
+  const cv = document.createElement('canvas').getContext('2d'); cv.font = '12px sans-serif';
+  const fit = (s) => { if (cv.measureText(s).width <= labW - 10) return s; while (s.length > 3 && cv.measureText(s + '…').width > labW - 10) s = s.slice(0, -1); return s + '…'; };
+  rows.forEach((r, i) => {
+    const yc = i * rowH + 4;
+    svg.append('text').attr('class', 'lbl-strong').attr('x', 0).attr('y', yc + 15).text(fit(r.rubrica));
+    svg.append('rect').attr('x', x(0)).attr('width', Math.max(1, x(r.orcamento_2027) - x(0))).attr('y', yc + 3).attr('height', rowH - 12).style('fill', dash.colors[0]);
+    svg.append('line').attr('x1', x(r.orcamento_2026)).attr('x2', x(r.orcamento_2026)).attr('y1', yc).attr('y2', yc + rowH - 6)
+      .style('stroke', 'var(--color-fg)').style('stroke-width', 2);
+    svg.append('circle').attr('cx', x(r.ritmo_2026)).attr('cy', yc + (rowH - 6) / 2).attr('r', 4.5)
+      .style('fill', dash.colors[2]).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5);
+    svg.append('text').attr('class', 'lbl-strong').attr('x', Math.max(x(r.orcamento_2027), x(r.orcamento_2026), x(r.ritmo_2026)) + 7).attr('y', yc + 15).text(iel.eur0(r.orcamento_2027));
+  });
+  const tp = iel.tip(el);
+  svg.selectAll('rect.hit').data(rows).join('rect').attr('class', 'hit').attr('x', 0).attr('width', W)
+    .attr('y', (r, i) => i * rowH + 2).attr('height', rowH - 2).style('fill', 'transparent')
+    .on('pointermove', (ev, r) => { const [px, py] = d3.pointer(ev, el);
+      tp.show([[r.rubrica, ''], ['Orçamento 2027', iel.eur2(r.orcamento_2027)], ['Orçamento 2026', iel.eur2(r.orcamento_2026)],
+        ['Gasto 2026 (até nov.)', iel.eur2(r.gasto_2026)], ['Gasto 2026 ao ritmo anual', iel.eur2(r.ritmo_2026)], ['2027 face a 2026', iel.sEur2(r.diferenca)]], px, py); })
+    .on('pointerleave', () => tp.hide());
+};
+dash.draw('ch-o27a', (el) => ielO27(el, 'Administração e pessoal'));
+dash.draw('ch-o27b', (el) => ielO27(el, 'Ministérios, obras e missões'));
+
+const ielEmptyRow = (tb, n, status) => { const td = tb.insertRow().insertCell(); td.colSpan = n; td.textContent = status === 'error' ? 'Não foi possível carregar estes dados.' : '\u2014'; };
+
+dash.draw('tb-o27', (tb) => {
+  const d = dash.data('comp2027');
+  tb.replaceChildren();
+  if (!iel.ok(d)) { ielEmptyRow(tb, 5, d.status); return; }
+  d.data.forEach((r) => {
+    const tr = tb.insertRow(); tr.setAttribute('data-key', encodeURIComponent(r.rubrica));
+    tr.insertCell().textContent = r.rubrica;
+    tr.insertCell().textContent = iel.eur2(r.orcamento_2026);
+    tr.insertCell().textContent = iel.eur2(r.gasto_2026);
+    tr.insertCell().textContent = iel.eur2(r.orcamento_2027);
+    const dv = tr.insertCell(); dv.textContent = r.diferenca === 0 ? '=' : iel.sEur2(r.diferenca);
+  });
+});
+
+dash.draw('tb-coment', (tb) => {
+  const d = dash.data('comentarios');
+  tb.replaceChildren();
+  if (!iel.ok(d)) { ielEmptyRow(tb, 3, d.status); return; }
+  d.data.slice().sort((a, b) => +a.n - +b.n).forEach((r) => {
+    const tr = tb.insertRow(); tr.setAttribute('data-key', String(r.n));
+    tr.insertCell().textContent = String(r.n);
+    const t = tr.insertCell(); const b = document.createElement('b'); b.textContent = r.tema; t.appendChild(b);
+    tr.insertCell().textContent = r.comentario;
+  });
+});
+
+}
+</script>
+</body>
+</html>
