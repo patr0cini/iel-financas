@@ -2,11 +2,13 @@
 
 Dashboard das finanças da Igreja Evangélica do Livramento (IEL) para 2026 e análise da proposta de orçamento para 2027.
 
-**Repositório privado.** Contém dados financeiros internos da IEL (receitas, despesas por rubrica, total de gastos com pessoal e saldos das contas). Não tornar público sem autorização do Presbitério e da CFP.
+Contém dados financeiros da IEL (receitas, despesas por rubrica, total de gastos com pessoal e saldos das contas), só com totais por rubrica.
 
 ## Como abrir
 
-Abrir `index.html` num browser. A página tem os dados embutidos e só precisa de internet para carregar a biblioteca de gráficos (d3).
+Online: https://patr0cini.github.io/iel-financas/
+
+Ou abrir `index.html` num browser. A página tem os dados embutidos e só precisa de internet para carregar a biblioteca de gráficos (d3).
 
 ## Conteúdo
 
