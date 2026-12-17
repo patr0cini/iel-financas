@@ -6,7 +6,7 @@ Contém dados financeiros da IEL (receitas, despesas por rubrica, total de gasto
 
 ## Como abrir
 
-Online: https://patr0cini.github.io/iel-financas/
+Online: https://financas.iel.pt/
 
 Ou abrir `index.html` num browser. A página tem os dados embutidos e só precisa de internet para carregar a biblioteca de gráficos (d3).
 
