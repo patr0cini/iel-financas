@@ -1,0 +1,292 @@
+{
+ "rows": [
+  {
+   "folha": "Recursos Humanos",
+   "linha": "Salários (3 trabalhadores, valor bruto)",
+   "valor": 58715.2,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Recursos Humanos",
+   "linha": "TSU (obrigações da IEL)",
+   "valor": 12009.5,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Recursos Humanos",
+   "linha": "Outras despesas (PRETRAB, ACISM, seguro de trabalho)",
+   "valor": 1229.33,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Edifício",
+   "linha": "Eletricidade",
+   "valor": 2604.0,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Edifício",
+   "linha": "Água e saneamento",
+   "valor": 1440.0,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Edifício",
+   "linha": "Seguro do edifício",
+   "valor": 1005.0,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Edifício",
+   "linha": "Telefone e internet",
+   "valor": 636.0,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Dácia",
+   "linha": "Seguro",
+   "valor": 245.21,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Dácia",
+   "linha": "IUC",
+   "valor": 195.65,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Dácia",
+   "linha": "Inspeção",
+   "valor": 40.0,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Dácia",
+   "linha": "Manutenção",
+   "valor": 300.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Dácia",
+   "linha": "Combustível",
+   "valor": 180.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Dácia",
+   "linha": "Via Verde",
+   "valor": 40.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Secretariado",
+   "linha": "Tinteiros",
+   "valor": 380.0,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Secretariado",
+   "linha": "Material de escritório",
+   "valor": 100.0,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Secretariado",
+   "linha": "Papel",
+   "valor": 50.0,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Secretariado",
+   "linha": "Dossiers de arquivo",
+   "valor": 30.0,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Consumos gerais",
+   "linha": "Produtos de limpeza, higiene e copa",
+   "valor": 624.08,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Consumos gerais",
+   "linha": "Aspirador",
+   "valor": 90.0,
+   "tipo": "Investimento"
+  },
+  {
+   "folha": "Assistentes",
+   "linha": "Ceia do Senhor (vinho, sumo, pão)",
+   "valor": 126.0,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Apoio a Ministérios & Eventos",
+   "linha": "Apoio a reuniões de líderes, equipas e visitas",
+   "valor": 1800.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Apoio a Ministérios & Eventos",
+   "linha": "Verba para apoios extra",
+   "valor": 1000.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Apoio a Ministérios & Eventos",
+   "linha": "Páscoa",
+   "valor": 200.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Apoio a Ministérios & Eventos",
+   "linha": "Culto do Dia da Família",
+   "valor": 200.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Apoio a Ministérios & Eventos",
+   "linha": "Atividade de Natal",
+   "valor": 200.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Escola Bíblica Dominical",
+   "linha": "Apoio ao ministério",
+   "valor": 200.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Formação",
+   "linha": "Pregadores convidados",
+   "valor": 1125.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Formação",
+   "linha": "Almoços com visitas",
+   "valor": 360.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Formação",
+   "linha": "Formação especializada",
+   "valor": 250.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Formação",
+   "linha": "Formação teológica pastoral",
+   "valor": 200.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Formação",
+   "linha": "Formação técnica",
+   "valor": 125.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Grupo de Louvor",
+   "linha": "Assinatura anual Multitracks Premium",
+   "valor": 254.09,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Grupo de Louvor",
+   "linha": "Compra de músicas Multitracks",
+   "valor": 150.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Grupo de Louvor",
+   "linha": "Encordoamentos",
+   "valor": 51.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Som & Multimédia",
+   "linha": "Subscrição ProPresenter",
+   "valor": 203.57,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Som & Multimédia",
+   "linha": "Verba para cabos e pilhas",
+   "valor": 300.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Som & Multimédia",
+   "linha": "Microfones (2)",
+   "valor": 218.0,
+   "tipo": "Investimento"
+  },
+  {
+   "folha": "Manutenção do Edifício",
+   "linha": "Manutenção dos ar condicionados",
+   "valor": 356.7,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Manutenção do Edifício",
+   "linha": "Verba para pequenas obras inesperadas",
+   "valor": 2000.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Missões Gerais",
+   "linha": "Desafio Jovem (25 € por mês)",
+   "valor": 300.0,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Missões Gerais",
+   "linha": "Aliança Evangélica Portuguesa",
+   "valor": 150.0,
+   "tipo": "Fixa"
+  },
+  {
+   "folha": "Missões Gerais",
+   "linha": "Missão geral",
+   "valor": 2500.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Missões Gerais",
+   "linha": "Missão local (obra social e outros)",
+   "valor": 500.0,
+   "tipo": "Variável"
+  },
+  {
+   "folha": "Obras e Melhoramentos",
+   "linha": "Placa publicitária",
+   "valor": 1635.9,
+   "tipo": "Investimento"
+  },
+  {
+   "folha": "Obras e Melhoramentos",
+   "linha": "Ar condicionado do piso -1",
+   "valor": 1000.0,
+   "tipo": "Investimento"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Fonte",
+   "value": "Orçamento 2027.xlsx enviado a 17/12/2026 (total 95 319,23 €). Salários só pelo total."
+  },
+  {
+   "label": "Fixa",
+   "value": "Compromissos que se pagam todos os anos: salários e TSU, contratos, seguros, subscrições, quotas e consumíveis do dia a dia."
+  },
+  {
+   "label": "Variável",
+   "value": "Depende da atividade e de decisões ao longo do ano; pode ser reduzida ou adiada."
+  },
+  {
+   "label": "Investimento",
+   "value": "Compra única de equipamento ou obra."
+  }
+ ]
+}

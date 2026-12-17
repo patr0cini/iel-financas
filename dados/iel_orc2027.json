@@ -1,1 +1,88 @@
-{"rows": [{"rubrica": "Secretariado e limpeza", "grupo": "Administração e pessoal", "orcamento_2027": 1274.08}, {"rubrica": "Edifício (MEO, EDP, SMAS, seguro)", "grupo": "Administração e pessoal", "orcamento_2027": 5685.0}, {"rubrica": "Deslocações e transportes", "grupo": "Administração e pessoal", "orcamento_2027": 1000.86}, {"rubrica": "Gastos com pessoal", "grupo": "Administração e pessoal", "orcamento_2027": 71954.03}, {"rubrica": "4doze", "grupo": "Ministérios, obras e missões", "orcamento_2027": 200}, {"rubrica": "Assistentes", "grupo": "Ministérios, obras e missões", "orcamento_2027": 126}, {"rubrica": "Escola Bíblica Dominical", "grupo": "Ministérios, obras e missões", "orcamento_2027": 200}, {"rubrica": "Ensino e formação", "grupo": "Ministérios, obras e missões", "orcamento_2027": 2060}, {"rubrica": "Eventos", "grupo": "Ministérios, obras e missões", "orcamento_2027": 3400}, {"rubrica": "Grupo de Louvor", "grupo": "Ministérios, obras e missões", "orcamento_2027": 455.09}, {"rubrica": "Manutenção do templo", "grupo": "Ministérios, obras e missões", "orcamento_2027": 2356.7}, {"rubrica": "Missões gerais", "grupo": "Ministérios, obras e missões", "orcamento_2027": 3450}, {"rubrica": "Obras e melhoramentos", "grupo": "Ministérios, obras e missões", "orcamento_2027": 2635.9}, {"rubrica": "Som e multimédia", "grupo": "Ministérios, obras e missões", "orcamento_2027": 721.57}], "meta": [{"label": "Fonte", "value": "Orçamento 2027.xlsx (versão revista), OneDrive do IEL - Secretariado, lido no Excel online a 17/12/2026 depois da divisão das folhas Administração e Recursos Humanos. Total de gastos previstos: 95 519,23 €."}, {"label": "Correspondência", "value": "Secretariado e limpeza = Secretariado + Consumos Gerais; Edifício e Deslocações = folha Administração; Gastos com pessoal = folha Recursos Humanos (E51); restantes linhas iguais às da folha Orçamento Geral."}, {"label": "Apoio da Câmara de Mafra previsto", "value": "1000"}]}
+{
+ "rows": [
+  {
+   "rubrica": "Secretariado e limpeza",
+   "grupo": "Administração e pessoal",
+   "orcamento_2027": 1274.08
+  },
+  {
+   "rubrica": "Edifício (MEO, EDP, SMAS, seguro)",
+   "grupo": "Administração e pessoal",
+   "orcamento_2027": 5685.0
+  },
+  {
+   "rubrica": "Deslocações e transportes",
+   "grupo": "Administração e pessoal",
+   "orcamento_2027": 1000.86
+  },
+  {
+   "rubrica": "Gastos com pessoal",
+   "grupo": "Administração e pessoal",
+   "orcamento_2027": 71954.03
+  },
+  {
+   "rubrica": "4doze",
+   "grupo": "Ministérios, obras e missões",
+   "orcamento_2027": 0
+  },
+  {
+   "rubrica": "Assistentes",
+   "grupo": "Ministérios, obras e missões",
+   "orcamento_2027": 126
+  },
+  {
+   "rubrica": "Escola Bíblica Dominical",
+   "grupo": "Ministérios, obras e missões",
+   "orcamento_2027": 200
+  },
+  {
+   "rubrica": "Ensino e formação",
+   "grupo": "Ministérios, obras e missões",
+   "orcamento_2027": 2060
+  },
+  {
+   "rubrica": "Eventos",
+   "grupo": "Ministérios, obras e missões",
+   "orcamento_2027": 3400
+  },
+  {
+   "rubrica": "Grupo de Louvor",
+   "grupo": "Ministérios, obras e missões",
+   "orcamento_2027": 455.09
+  },
+  {
+   "rubrica": "Manutenção do templo",
+   "grupo": "Ministérios, obras e missões",
+   "orcamento_2027": 2356.7
+  },
+  {
+   "rubrica": "Missões gerais",
+   "grupo": "Ministérios, obras e missões",
+   "orcamento_2027": 3450
+  },
+  {
+   "rubrica": "Obras e melhoramentos",
+   "grupo": "Ministérios, obras e missões",
+   "orcamento_2027": 2635.9
+  },
+  {
+   "rubrica": "Som e multimédia",
+   "grupo": "Ministérios, obras e missões",
+   "orcamento_2027": 721.57
+  }
+ ],
+ "meta": [
+  {
+   "label": "Fonte",
+   "value": "Orçamento 2027.xlsx (versão de 17/12/2026, total 95 319,23 €; o 4doze saiu do orçamento), OneDrive do IEL - Secretariado"
+  },
+  {
+   "label": "Correspondência",
+   "value": "Secretariado e limpeza = Secretariado + Consumos Gerais; Edifício e Deslocações = folha Administração; Gastos com pessoal = folha Recursos Humanos (E51); restantes linhas iguais às da folha Orçamento Geral."
+  },
+  {
+   "label": "Apoio da Câmara de Mafra previsto",
+   "value": "1000"
+  }
+ ]
+}

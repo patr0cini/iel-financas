@@ -19,7 +19,8 @@ Ou abrir `index.html` num browser. A página tem os dados embutidos e só precis
 | `dados/iel_tesouraria.json` | Recebimentos e pagamentos de 2026 por rubrica, com o orçamento anual de cada rubrica |
 | `dados/iel_extras.json` | Verbas extra aprovadas pela CFP e pelo Presbitério em 2026 |
 | `dados/iel_notas.json` | Resumo dos emails mensais da CFP (Martin Müller) |
-| `dados/iel_orc2027.json` | Orçamento 2027 por rubrica, versão revista de 17/12/2026 (só totais) |
+| `dados/iel_orc2027.json` | Orçamento 2027 por rubrica, versão de 17/12/2026 (só totais) |
+| `dados/iel_orc2027_linhas.json` | Orçamento 2027 linha a linha, marcado como fixa, variável ou investimento (salários só pelo total) |
 | `dados/iel_comentarios2027.json` | Pontos a rever na proposta de orçamento 2027 |
 | `scripts/` | Scripts Python que extraem os dados dos Excel originais |
 
