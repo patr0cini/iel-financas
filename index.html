@@ -66,6 +66,8 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(-
 .iel-table th,.iel-table td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
 .iel-table th:first-child,.iel-table td:first-child{text-align:left}
 .iel-table th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.iel-table tr.iel-subtotal td{font-weight:600;border-top:1px solid var(--color-border-line)}
+.iel-table tr.iel-total td{border-top:2px solid var(--color-fg-muted)}
 .iel-notes td{white-space:normal;text-align:left;vertical-align:top}
 .iel-notes td:first-child,.iel-notes td.n{white-space:nowrap}
 .iel-notes td.n{text-align:right}
@@ -243,9 +245,9 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(-
         <thead><tr>
           <th data-field="rubrica">Rubrica</th>
           <th data-field="orcamento_2026">Orçamento 2026</th>
-          <th data-field="gasto_2026">Gasto 2026 (jan–nov)</th>
           <th data-field="orcamento_2027">Orçamento 2027</th>
-          <th data-field="diferenca">2027 face a 2026</th>
+          <th data-field="diferenca">Diferença</th>
+          <th data-field="diferenca_pct">%</th>
         </tr></thead>
         <tbody data-draw="tb-o27"></tbody>
       </table>
@@ -964,7 +966,8 @@ dash.calc('comp2027', {
       const gasto = d3.sum(rs, (r) => +r.valor);
       const o26 = rs.length ? +rs[0].orcamento_anual || 0 : 0;
       return {rubrica: o.rubrica, grupo: o.grupo, orcamento_2026: r2(o26), gasto_2026: r2(gasto),
-        ritmo_2026: r2(gasto / n * 12), orcamento_2027: +o.orcamento_2027, diferenca: r2(+o.orcamento_2027 - o26)};
+        ritmo_2026: r2(gasto / n * 12), orcamento_2027: +o.orcamento_2027, diferenca: r2(+o.orcamento_2027 - o26),
+        diferenca_pct: o26 ? Math.round((+o.orcamento_2027 / o26 - 1) * 1000) / 10 : null};
     });
   }
 });
@@ -1056,14 +1059,27 @@ dash.draw('tb-o27', (tb) => {
   const d = dash.data('comp2027');
   tb.replaceChildren();
   if (!iel.ok(d)) { ielEmptyRow(tb, 5, d.status); return; }
-  d.data.forEach((r) => {
-    const tr = tb.insertRow(); tr.setAttribute('data-key', encodeURIComponent(r.rubrica));
-    tr.insertCell().textContent = r.rubrica;
-    tr.insertCell().textContent = iel.eur2(r.orcamento_2026);
-    tr.insertCell().textContent = iel.eur2(r.gasto_2026);
-    tr.insertCell().textContent = iel.eur2(r.orcamento_2027);
-    const dv = tr.insertCell(); dv.textContent = r.diferenca === 0 ? '=' : iel.sEur2(r.diferenca);
+  const pctTxt = (a, b) => a ? iel.pct(Math.round((b / a - 1) * 1000) / 10, true) : '';
+  const row = (label, o26, o27, key, cls) => {
+    const tr = tb.insertRow();
+    if (key) tr.setAttribute('data-key', encodeURIComponent(key));
+    if (cls) tr.className = cls;
+    const c = tr.insertCell();
+    if (cls) { const b = document.createElement('b'); b.textContent = label; c.appendChild(b); } else c.textContent = label;
+    const dif = Math.round((o27 - o26) * 100) / 100;
+    [iel.eur2(o26), iel.eur2(o27), dif === 0 ? '=' : iel.sEur2(dif), dif === 0 ? '' : pctTxt(o26, o27)].forEach((t) => {
+      const td = tr.insertCell(); td.textContent = t;
+    });
+  };
+  const grupos = ['Administração e pessoal', 'Ministérios, obras e missões'];
+  const outros = [...new Set(d.data.map((r) => r.grupo))].filter((g) => !grupos.includes(g));
+  [...grupos, ...outros].forEach((g) => {
+    const rs = d.data.filter((r) => r.grupo === g).sort((a, b) => b.orcamento_2027 - a.orcamento_2027);
+    if (!rs.length) return;
+    rs.forEach((r) => row(r.rubrica, r.orcamento_2026, r.orcamento_2027, r.rubrica));
+    row(g, d3.sum(rs, (r) => r.orcamento_2026), d3.sum(rs, (r) => r.orcamento_2027), null, 'iel-subtotal');
   });
+  row('Total', d3.sum(d.data, (r) => r.orcamento_2026), d3.sum(d.data, (r) => r.orcamento_2027), null, 'iel-subtotal iel-total');
 });
 
 dash.draw('tb-coment', (tb) => {
