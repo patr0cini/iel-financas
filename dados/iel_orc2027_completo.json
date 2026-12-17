@@ -1,0 +1,770 @@
+{
+ "rows": [
+  {
+   "folha": "Administração",
+   "secao": "Edifício",
+   "linha": "Contrato Telefone/Internet",
+   "preco": 53,
+   "qt": 12,
+   "valor": 636,
+   "id": 1,
+   "nota_folha": null
+  },
+  {
+   "folha": "Administração",
+   "secao": "Edifício",
+   "linha": "Seguro do edifício",
+   "preco": 1005,
+   "qt": 1,
+   "valor": 1005,
+   "id": 2,
+   "nota_folha": null
+  },
+  {
+   "folha": "Administração",
+   "secao": "Edifício",
+   "linha": "Eletricidade",
+   "preco": 217,
+   "qt": 12,
+   "valor": 2604,
+   "id": 3,
+   "nota_folha": null
+  },
+  {
+   "folha": "Administração",
+   "secao": "Edifício",
+   "linha": "Água e Saneamento (fluidos)",
+   "preco": 120,
+   "qt": 12,
+   "valor": 1440,
+   "id": 4,
+   "nota_folha": null
+  },
+  {
+   "folha": "Administração",
+   "secao": "Dácia",
+   "linha": "Combustível",
+   "preco": 30,
+   "qt": 6,
+   "valor": 180,
+   "id": 5,
+   "nota_folha": null
+  },
+  {
+   "folha": "Administração",
+   "secao": "Dácia",
+   "linha": "Seguro",
+   "preco": 245.21,
+   "qt": 1,
+   "valor": 245.21,
+   "id": 6,
+   "nota_folha": null
+  },
+  {
+   "folha": "Administração",
+   "secao": "Dácia",
+   "linha": "Inspeção",
+   "preco": 40,
+   "qt": 1,
+   "valor": 40,
+   "id": 7,
+   "nota_folha": null
+  },
+  {
+   "folha": "Administração",
+   "secao": "Dácia",
+   "linha": "Manutenção",
+   "preco": 300,
+   "qt": 1,
+   "valor": 300,
+   "id": 8,
+   "nota_folha": null
+  },
+  {
+   "folha": "Administração",
+   "secao": "Dácia",
+   "linha": "IUC",
+   "preco": 195.65,
+   "qt": 1,
+   "valor": 195.65,
+   "id": 9,
+   "nota_folha": null
+  },
+  {
+   "folha": "Administração",
+   "secao": "Dácia",
+   "linha": "Via Verde",
+   "preco": 40,
+   "qt": 1,
+   "valor": 40,
+   "id": 10,
+   "nota_folha": null
+  },
+  {
+   "folha": "Recursos Humanos",
+   "secao": "Remunerações",
+   "linha": "Salários dos 3 trabalhadores (valor bruto, 14 meses e subsídio de refeição)",
+   "preco": null,
+   "qt": null,
+   "valor": 58715.2,
+   "id": 11,
+   "nota_folha": "Os salários e a TSU aparecem só pelo total dos três trabalhadores."
+  },
+  {
+   "folha": "Recursos Humanos",
+   "secao": "TSU (obrigações da IEL para com o Estado)",
+   "linha": "TSU dos 3 trabalhadores",
+   "preco": null,
+   "qt": null,
+   "valor": 12009.5,
+   "id": 12,
+   "nota_folha": "Os salários e a TSU aparecem só pelo total dos três trabalhadores."
+  },
+  {
+   "folha": "Recursos Humanos",
+   "secao": "Outras despesas com recursos humanos",
+   "linha": "PRETRAB",
+   "preco": 322.61,
+   "qt": 1,
+   "valor": 322.61,
+   "id": 13,
+   "nota_folha": "Os salários e a TSU aparecem só pelo total dos três trabalhadores."
+  },
+  {
+   "folha": "Recursos Humanos",
+   "secao": "Outras despesas com recursos humanos",
+   "linha": "ACISM",
+   "preco": 29.06,
+   "qt": 12,
+   "valor": 348.72,
+   "id": 14,
+   "nota_folha": "Os salários e a TSU aparecem só pelo total dos três trabalhadores."
+  },
+  {
+   "folha": "Recursos Humanos",
+   "secao": "Outras despesas com recursos humanos",
+   "linha": "Seguro de trabalho",
+   "preco": 139.5,
+   "qt": 4,
+   "valor": 558.0,
+   "id": 15,
+   "nota_folha": "Os salários e a TSU aparecem só pelo total dos três trabalhadores."
+  },
+  {
+   "folha": "Assistentes",
+   "secao": "Ceia do Senhor",
+   "linha": "Vinho do Porto (Vinho da Ceia)",
+   "preco": 7,
+   "qt": 10,
+   "valor": 70,
+   "id": 16,
+   "nota_folha": null
+  },
+  {
+   "folha": "Assistentes",
+   "secao": "Ceia do Senhor",
+   "linha": "Sumo de Uva (Sumo da Ceia)",
+   "preco": 2,
+   "qt": 14,
+   "valor": 28,
+   "id": 17,
+   "nota_folha": null
+  },
+  {
+   "folha": "Assistentes",
+   "secao": "Ceia do Senhor",
+   "linha": "Pão Grande (Pão da Ceia)",
+   "preco": 2,
+   "qt": 14,
+   "valor": 28,
+   "id": 18,
+   "nota_folha": null
+  },
+  {
+   "folha": "Escola Bíblica Dominical",
+   "secao": "Atividades da EBD",
+   "linha": "Apoio ao Ministério",
+   "preco": 200,
+   "qt": 1,
+   "valor": 200,
+   "id": 19,
+   "nota_folha": null
+  },
+  {
+   "folha": "Apoio a Ministérios & Eventos",
+   "secao": "Atividades da IEL",
+   "linha": "Páscoa",
+   "preco": 200,
+   "qt": 1,
+   "valor": 200,
+   "id": 20,
+   "nota_folha": null
+  },
+  {
+   "folha": "Apoio a Ministérios & Eventos",
+   "secao": "Atividades da IEL",
+   "linha": "Culto do dia da Família - 19 de maio",
+   "preco": 200,
+   "qt": 1,
+   "valor": 200,
+   "id": 21,
+   "nota_folha": null
+  },
+  {
+   "folha": "Apoio a Ministérios & Eventos",
+   "secao": "Atividades da IEL",
+   "linha": "Atividade de Natal",
+   "preco": 200,
+   "qt": 1,
+   "valor": 200,
+   "id": 22,
+   "nota_folha": null
+  },
+  {
+   "folha": "Apoio a Ministérios & Eventos",
+   "secao": "Atividades da IEL",
+   "linha": "Apoios a Reuniões Líderes/Equipas/Visitas",
+   "preco": 60,
+   "qt": 30,
+   "valor": 1800,
+   "id": 23,
+   "nota_folha": null
+  },
+  {
+   "folha": "Apoio a Ministérios & Eventos",
+   "secao": "Atividades da IEL",
+   "linha": "Verba para Apoios Extra",
+   "preco": 1000,
+   "qt": 1,
+   "valor": 1000,
+   "id": 24,
+   "nota_folha": null
+  },
+  {
+   "folha": "Formação",
+   "secao": "Formação Teológica",
+   "linha": "Formação Teológica Pastoral",
+   "preco": 200,
+   "qt": 1,
+   "valor": 200,
+   "id": 25,
+   "nota_folha": null
+  },
+  {
+   "folha": "Formação",
+   "secao": "Formação Teológica",
+   "linha": "Pregadores Convidados",
+   "preco": 75,
+   "qt": 15,
+   "valor": 1125,
+   "id": 26,
+   "nota_folha": null
+  },
+  {
+   "folha": "Formação",
+   "secao": "Formação Teológica",
+   "linha": "Almoços c/ Visitas",
+   "preco": 60,
+   "qt": 6,
+   "valor": 360,
+   "id": 27,
+   "nota_folha": null
+  },
+  {
+   "folha": "Formação",
+   "secao": "Formação Técnica",
+   "linha": "Formação Técnica",
+   "preco": 25,
+   "qt": 5,
+   "valor": 125,
+   "id": 28,
+   "nota_folha": null
+  },
+  {
+   "folha": "Formação",
+   "secao": "Formação Técnica",
+   "linha": "Formação Especializada",
+   "preco": 50,
+   "qt": 5,
+   "valor": 250,
+   "id": 29,
+   "nota_folha": null
+  },
+  {
+   "folha": "GLIEL",
+   "secao": "Grupo Louvor",
+   "linha": "Compra Músicas MultiTracks",
+   "preco": 30,
+   "qt": 5,
+   "valor": 150,
+   "id": 30,
+   "nota_folha": null
+  },
+  {
+   "folha": "GLIEL",
+   "secao": "Grupo Louvor",
+   "linha": "Assinatura Anual Multitrack Premium",
+   "preco": 254.09,
+   "qt": 1,
+   "valor": 254.09,
+   "id": 31,
+   "nota_folha": null
+  },
+  {
+   "folha": "GLIEL",
+   "secao": "Grupo Louvor",
+   "linha": "Encordoamentos",
+   "preco": 17,
+   "qt": 3,
+   "valor": 51,
+   "id": 32,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Lixivia Perfumada 2 Lt",
+   "preco": 1.77,
+   "qt": 5,
+   "valor": 8.85,
+   "id": 33,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Limpa Vidros",
+   "preco": 0.76,
+   "qt": 3,
+   "valor": 2.28,
+   "id": 34,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Papel de mãos",
+   "preco": 15.57,
+   "qt": 6,
+   "valor": 93.42,
+   "id": 35,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Papel higiénico",
+   "preco": 13.52,
+   "qt": 6,
+   "valor": 81.12,
+   "id": 36,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Copos de água para o dispensatório WC",
+   "preco": 2.32,
+   "qt": 4,
+   "valor": 9.28,
+   "id": 37,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Garrafas de água (50cl)",
+   "preco": 0.16,
+   "qt": 150,
+   "valor": 24,
+   "id": 38,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Sabonete Líquido Dispensatório de mãos WC (5lt)",
+   "preco": 4.54,
+   "qt": 2,
+   "valor": 9.08,
+   "id": 39,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Gel liquido WC sanitário",
+   "preco": 1.25,
+   "qt": 40,
+   "valor": 50,
+   "id": 40,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Gel Lava tudo (10L)",
+   "preco": 6.14,
+   "qt": 2,
+   "valor": 12.28,
+   "id": 41,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Saco de Lixo WC 30L (20 un)",
+   "preco": 1.05,
+   "qt": 10,
+   "valor": 10.5,
+   "id": 42,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Saco de Lixo 50L (15 unidades)",
+   "preco": 1.22,
+   "qt": 10,
+   "valor": 12.2,
+   "id": 43,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Cápsulas de cafés Bogani",
+   "preco": 3.17,
+   "qt": 30,
+   "valor": 95.1,
+   "id": 44,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Abrilhantador",
+   "preco": 1.38,
+   "qt": 1,
+   "valor": 1.38,
+   "id": 45,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Pastilhas Loiça",
+   "preco": 5.69,
+   "qt": 4,
+   "valor": 22.76,
+   "id": 46,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Sal Máq. Loiça",
+   "preco": 0.79,
+   "qt": 2,
+   "valor": 1.58,
+   "id": 47,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Ambientadores",
+   "preco": 2.2,
+   "qt": 12,
+   "valor": 26.4,
+   "id": 48,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Limpa Pára-Brisas",
+   "preco": 2.5,
+   "qt": 1,
+   "valor": 2.5,
+   "id": 49,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Insecticida",
+   "preco": 2.19,
+   "qt": 1,
+   "valor": 2.19,
+   "id": 50,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Spray Multiusos Lixívia",
+   "preco": 1.6,
+   "qt": 10,
+   "valor": 16,
+   "id": 51,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Aspirador",
+   "preco": 90,
+   "qt": 1,
+   "valor": 90,
+   "id": 52,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Recargas Difusor",
+   "preco": 2.95,
+   "qt": 10,
+   "valor": 29.5,
+   "id": 53,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Luvas Pack M R",
+   "preco": 5.52,
+   "qt": 2,
+   "valor": 11.04,
+   "id": 54,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Pilhas AA (8)",
+   "preco": 1.59,
+   "qt": 5,
+   "valor": 7.95,
+   "id": 55,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Pilhas AAA (8)",
+   "preco": 2.99,
+   "qt": 5,
+   "valor": 14.95,
+   "id": 56,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Detergente da Loiça Fairy (5lt)",
+   "preco": 10.32,
+   "qt": 1,
+   "valor": 10.32,
+   "id": 57,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Vassoura Fapil",
+   "preco": 3.43,
+   "qt": 5,
+   "valor": 17.15,
+   "id": 58,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Pá",
+   "preco": 2.45,
+   "qt": 5,
+   "valor": 12.25,
+   "id": 59,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Guardanapos",
+   "preco": 2.5,
+   "qt": 4,
+   "valor": 10,
+   "id": 60,
+   "nota_folha": null
+  },
+  {
+   "folha": "Consumos Gerais",
+   "secao": "Produtos Desgaste Rápido",
+   "linha": "Baldes de Lixo",
+   "preco": 5,
+   "qt": 6,
+   "valor": 30,
+   "id": 61,
+   "nota_folha": null
+  },
+  {
+   "folha": "Manutenção do Edifício",
+   "secao": "Despesas de Manutenção",
+   "linha": "Verba de Manutenção para obras pequenas inesperadas",
+   "preco": 2000,
+   "qt": 1,
+   "valor": 2000,
+   "id": 62,
+   "nota_folha": null
+  },
+  {
+   "folha": "Manutenção do Edifício",
+   "secao": "Despesas de Manutenção",
+   "linha": "Manutenção dos AC's",
+   "preco": 356.7,
+   "qt": 1,
+   "valor": 356.7,
+   "id": 63,
+   "nota_folha": null
+  },
+  {
+   "folha": "Missões Gerais",
+   "secao": null,
+   "linha": "Missão Local (obra social e outros)",
+   "preco": 500,
+   "qt": 1,
+   "valor": 500,
+   "id": 64,
+   "nota_folha": "Inclui ação social diretamente sob responsabilidade do Presbitério, apoio das \"Mulheres em Ação\" e Missões."
+  },
+  {
+   "folha": "Missões Gerais",
+   "secao": null,
+   "linha": "Missão Geral",
+   "preco": 2500,
+   "qt": 1,
+   "valor": 2500,
+   "id": 65,
+   "nota_folha": "Inclui ação social diretamente sob responsabilidade do Presbitério, apoio das \"Mulheres em Ação\" e Missões."
+  },
+  {
+   "folha": "Missões Gerais",
+   "secao": null,
+   "linha": "AEP",
+   "preco": 150,
+   "qt": 1,
+   "valor": 150,
+   "id": 66,
+   "nota_folha": "Inclui ação social diretamente sob responsabilidade do Presbitério, apoio das \"Mulheres em Ação\" e Missões."
+  },
+  {
+   "folha": "Missões Gerais",
+   "secao": null,
+   "linha": "Desafio Jovem",
+   "preco": 25,
+   "qt": 12,
+   "valor": 300,
+   "id": 67,
+   "nota_folha": "Inclui ação social diretamente sob responsabilidade do Presbitério, apoio das \"Mulheres em Ação\" e Missões."
+  },
+  {
+   "folha": "Obras e Melhoramentos",
+   "secao": "Transformações no Edifício",
+   "linha": "Instalação de AC's Piso -1",
+   "preco": 1000,
+   "qt": 1,
+   "valor": 1000,
+   "id": 68,
+   "nota_folha": null
+  },
+  {
+   "folha": "Obras e Melhoramentos",
+   "secao": "Transformações no Edifício",
+   "linha": "Instalação de Placa Publicitária",
+   "preco": 1635.9,
+   "qt": 1,
+   "valor": 1635.9,
+   "id": 69,
+   "nota_folha": null
+  },
+  {
+   "folha": "Secretariado",
+   "secao": null,
+   "linha": "Tinteiros (2 packs)",
+   "preco": 190,
+   "qt": 2,
+   "valor": 380,
+   "id": 70,
+   "nota_folha": "O secretariado não está a contemplar despesas informáticas que possam eventualmente surgir ao longo do próximo ano."
+  },
+  {
+   "folha": "Secretariado",
+   "secao": null,
+   "linha": "Papel (2 caixas)",
+   "preco": 25,
+   "qt": 2,
+   "valor": 50,
+   "id": 71,
+   "nota_folha": "O secretariado não está a contemplar despesas informáticas que possam eventualmente surgir ao longo do próximo ano."
+  },
+  {
+   "folha": "Secretariado",
+   "secao": null,
+   "linha": "Dossiers de Arquivo",
+   "preco": 15,
+   "qt": 2,
+   "valor": 30,
+   "id": 72,
+   "nota_folha": "O secretariado não está a contemplar despesas informáticas que possam eventualmente surgir ao longo do próximo ano."
+  },
+  {
+   "folha": "Secretariado",
+   "secao": null,
+   "linha": "Materiais de Escritório (agenda, canetas, fita-cola, agrafos, clips, post-its…)",
+   "preco": 100,
+   "qt": 1,
+   "valor": 100,
+   "id": 73,
+   "nota_folha": "O secretariado não está a contemplar despesas informáticas que possam eventualmente surgir ao longo do próximo ano."
+  },
+  {
+   "folha": "Som & Multimédia",
+   "secao": "Som (stream/sala)",
+   "linha": "Verba para Cabos e Pilhas",
+   "preco": 300,
+   "qt": 1,
+   "valor": 300,
+   "id": 74,
+   "nota_folha": null
+  },
+  {
+   "folha": "Som & Multimédia",
+   "secao": "Som (stream/sala)",
+   "linha": "Microfones",
+   "preco": 109,
+   "qt": 2,
+   "valor": 218,
+   "id": 75,
+   "nota_folha": null
+  },
+  {
+   "folha": "Som & Multimédia",
+   "secao": "Multimédia",
+   "linha": "Subscrição ProPresenter",
+   "preco": 203.57,
+   "qt": 1,
+   "valor": 203.57,
+   "id": 76,
+   "nota_folha": null
+  }
+ ],
+ "meta": [
+  {
+   "label": "Fonte",
+   "value": "Orçamento 2027.xlsx enviado a 17/12/2026, folha a folha. Salários e TSU só pelo total."
+  }
+ ]
+}

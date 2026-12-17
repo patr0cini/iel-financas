@@ -14,12 +14,14 @@ Ou abrir `index.html` num browser. A página tem os dados embutidos e só precis
 
 | Pasta / ficheiro | O que é |
 |---|---|
-| `index.html` | Dashboard completo: recebimentos, despesas, património e orçamento 2027 |
+| `index.html` | Dashboard em dois separadores: Finanças 2026 e Orçamento 2027 (com o orçamento completo) |
 | `dados/iel_mensal.json` | Folhas, transferências, orçamento e saldos mensais de 2024 a novembro de 2026 |
 | `dados/iel_tesouraria.json` | Recebimentos e pagamentos de 2026 por rubrica, com o orçamento anual de cada rubrica |
 | `dados/iel_extras.json` | Verbas extra aprovadas pela CFP e pelo Presbitério em 2026 |
 | `dados/iel_orc2027.json` | Orçamento 2027 por rubrica, versão de 17/12/2026 (só totais) |
 | `dados/iel_orc2027_linhas.json` | Orçamento 2027 linha a linha, marcado como fixa, variável ou investimento (salários só pelo total) |
+| `dados/iel_orc2027_completo.json` | Orçamento 2027 completo, folha a folha, com preço unitário e quantidade (salários e TSU só pelo total) |
+| `dados/iel_orc2027_geral.json` | Folha “Orçamento Geral” do Orçamento 2027 |
 | `scripts/` | Scripts Python que extraem os dados dos Excel originais |
 
 ## Fontes

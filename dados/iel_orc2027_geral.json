@@ -1,0 +1,94 @@
+{
+ "rows": [
+  {
+   "rubrica": "Administração",
+   "custos": 6685.86,
+   "apoios": null,
+   "apresentacao": "Administração & Recursos Humanos"
+  },
+  {
+   "rubrica": "Recursos Humanos",
+   "custos": 71954.03,
+   "apoios": null,
+   "apresentacao": "Administração & Recursos Humanos"
+  },
+  {
+   "rubrica": "Apoio ao Associativismo (CMM)",
+   "custos": null,
+   "apoios": 1000,
+   "apresentacao": null
+  },
+  {
+   "rubrica": "Assistentes",
+   "custos": 126,
+   "apoios": null,
+   "apresentacao": "Ministérios"
+  },
+  {
+   "rubrica": "Apoio a Ministérios & Eventos",
+   "custos": 3400,
+   "apoios": null,
+   "apresentacao": "Ministérios"
+  },
+  {
+   "rubrica": "Escola Bíblica Dominical",
+   "custos": 200,
+   "apoios": null,
+   "apresentacao": "Ministérios"
+  },
+  {
+   "rubrica": "Formação",
+   "custos": 2060,
+   "apoios": null,
+   "apresentacao": "Ministérios"
+  },
+  {
+   "rubrica": "Grupo de Louvor",
+   "custos": 455.09,
+   "apoios": null,
+   "apresentacao": "Ministérios"
+  },
+  {
+   "rubrica": "Consumos Gerais (Higiene, limpeza)",
+   "custos": 714.08,
+   "apoios": null,
+   "apresentacao": "Administração & Recursos Humanos"
+  },
+  {
+   "rubrica": "Manutenção do Edifício",
+   "custos": 2356.7,
+   "apoios": null,
+   "apresentacao": "Manutenção & Obras"
+  },
+  {
+   "rubrica": "Missões Gerais",
+   "custos": 3450,
+   "apoios": null,
+   "apresentacao": "Missões"
+  },
+  {
+   "rubrica": "Obras e Melhoramentos",
+   "custos": 2635.9,
+   "apoios": null,
+   "apresentacao": "Manutenção & Obras"
+  },
+  {
+   "rubrica": "Secretariado",
+   "custos": 560,
+   "apoios": null,
+   "apresentacao": "Administração & Recursos Humanos"
+  },
+  {
+   "rubrica": "Som, Multimédia e Stream",
+   "custos": 721.57,
+   "apoios": null,
+   "apresentacao": "Ministérios"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Fonte",
+   "value": "Folha \"Orçamento Geral\" do Orçamento 2027.xlsx (17/12/2026)."
+  }
+ ]
+}
